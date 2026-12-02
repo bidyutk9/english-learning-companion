@@ -1721,3 +1721,143 @@ body.dark-theme .vocabulary-actions .saved-button.active {
         padding: 18px;
     }
 }
+
+/* ============================================================
+   PRONUNCIATION PRACTICE
+============================================================ */
+
+.pronunciation-section {
+    padding: 50px 20px;
+}
+
+.pronunciation-dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.pronunciation-stat {
+    padding: 22px;
+    text-align: center;
+    background: var(--card-bg, #ffffff);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.pronunciation-stat h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.pronunciation-controls {
+    max-width: 400px;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pronunciation-controls select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.pronunciation-card {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 30px;
+    text-align: center;
+    border-radius: 14px;
+    background: var(--card-bg, #ffffff);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.pronunciation-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+#pronunciationSentence {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.7;
+    margin: 22px 0;
+}
+
+.pronunciation-translations {
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.pronunciation-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.pronunciation-actions button,
+.pronunciation-navigation button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #176b45;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.pronunciation-actions button:hover,
+.pronunciation-navigation button:hover {
+    opacity: 0.88;
+}
+
+.pronunciation-results {
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 10px;
+    background: rgba(23, 107, 69, 0.07);
+    line-height: 1.7;
+}
+
+#pronunciationTranscript {
+    margin: 12px 0;
+}
+
+#pronunciationFeedback {
+    font-weight: 600;
+}
+
+.pronunciation-navigation {
+    text-align: center;
+    margin: 25px auto;
+}
+
+.pronunciation-actions button:disabled,
+.pronunciation-navigation button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .pronunciation-section {
+        padding: 35px 12px;
+    }
+
+    .pronunciation-card {
+        padding: 20px;
+    }
+
+    .pronunciation-actions {
+        flex-direction: column;
+    }
+
+    .pronunciation-actions button {
+        width: 100%;
+    }
+}
