@@ -588,6 +588,150 @@ const vocabularyDatabase = [
         exampleHindi: "वह एक बहुमुखी पेशेवर हैं।"
     },
 
+    /* ========================================================
+       C1 - ADVANCED
+    ======================================================== */
+
+    {
+        id: 41,
+        level: "C1",
+        category: "Communication",
+        word: "Articulate",
+        pronunciation: "ar-TIK-yuh-lut",
+        assamese: "স্পষ্টভাৱে প্ৰকাশ কৰা",
+        hindi: "स्पष्ट रूप से व्यक्त करना",
+        meaning: "To express thoughts and ideas clearly and effectively.",
+        example: "She can articulate her ideas very clearly.",
+        exampleAssamese: "তাই নিজৰ ধাৰণাবোৰ অতি স্পষ্টভাৱে প্ৰকাশ কৰিব পাৰে।",
+        exampleHindi: "वह अपने विचारों को बहुत स्पष्ट रूप से व्यक्त कर सकती है।"
+    },
+
+    {
+        id: 42,
+        level: "C1",
+        category: "Education",
+        word: "Comprehensive",
+        pronunciation: "kom-pri-HEN-siv",
+        assamese: "বিস্তৃত আৰু সম্পূৰ্ণ",
+        hindi: "व्यापक और विस्तृत",
+        meaning: "Including all or nearly all important details.",
+        example: "The report provides a comprehensive overview.",
+        exampleAssamese: "প্ৰতিবেদনখনে এক বিস্তৃত আৰু সম্পূৰ্ণ আভাস প্ৰদান কৰে।",
+        exampleHindi: "रिपोर्ट एक व्यापक और विस्तृत जानकारी प्रदान करती है।"
+    },
+
+    {
+        id: 43,
+        level: "C1",
+        category: "Personal Development",
+        word: "Diligent",
+        pronunciation: "DIL-i-jent",
+        assamese: "পৰিশ্ৰমী আৰু কৰ্তব্যনিষ্ঠ",
+        hindi: "मेहनती और कर्तव्यनिष्ठ",
+        meaning: "Showing careful and persistent effort in your work.",
+        example: "A diligent student always tries to improve.",
+        exampleAssamese: "এজন পৰিশ্ৰমী শিক্ষাৰ্থীয়ে সদায় উন্নতি কৰিবলৈ চেষ্টা কৰে।",
+        exampleHindi: "एक मेहनती विद्यार्थी हमेशा सुधार करने की कोशिश करता है।"
+    },
+
+    {
+        id: 44,
+        level: "C1",
+        category: "Communication",
+        word: "Elaborate",
+        pronunciation: "ih-LAB-uh-rayt",
+        assamese: "বিতংভাৱে ব্যাখ্যা কৰা",
+        hindi: "विस्तार से समझाना",
+        meaning: "To explain something in greater detail.",
+        example: "Could you elaborate on your proposal?",
+        exampleAssamese: "আপুনি আপোনাৰ প্ৰস্তাৱটোৰ বিষয়ে বিতংভাৱে ব্যাখ্যা কৰিব পাৰিবনে?",
+        exampleHindi: "क्या आप अपने प्रस्ताव के बारे में विस्तार से समझा सकते हैं?"
+    },
+
+    {
+        id: 45,
+        level: "C1",
+        category: "Education",
+        word: "Fundamental",
+        pronunciation: "fun-duh-MEN-tul",
+        assamese: "মৌলিক",
+        hindi: "मौलिक / बुनियादी",
+        meaning: "Forming the essential basis of something.",
+        example: "Communication is a fundamental skill.",
+        exampleAssamese: "যোগাযোগ এটা মৌলিক দক্ষতা।",
+        exampleHindi: "संचार एक मौलिक कौशल है।"
+    },
+
+    {
+        id: 46,
+        level: "C1",
+        category: "Work",
+        word: "Innovative",
+        pronunciation: "IN-uh-vay-tiv",
+        assamese: "উদ্ভাৱনীমূলক",
+        hindi: "नवोन्मेषी",
+        meaning: "Introducing new ideas, methods or solutions.",
+        example: "The company developed an innovative solution.",
+        exampleAssamese: "কোম্পানীটোৱে এটা উদ্ভাৱনীমূলক সমাধান বিকশিত কৰিলে।",
+        exampleHindi: "कंपनी ने एक नवोन्मेषी समाधान विकसित किया।"
+    },
+
+    {
+        id: 47,
+        level: "C1",
+        category: "Personality",
+        word: "Meticulous",
+        pronunciation: "muh-TIK-yuh-lus",
+        assamese: "অতি সূক্ষ্মতাৰে কাম কৰা",
+        hindi: "बहुत बारीकी से काम करने वाला",
+        meaning: "Showing great attention to detail.",
+        example: "She is meticulous about her work.",
+        exampleAssamese: "তাই নিজৰ কামৰ ক্ষেত্ৰত অতি সূক্ষ্মতাৰে মনোযোগ দিয়ে।",
+        exampleHindi: "वह अपने काम में हर छोटी बात का ध्यान रखती है।"
+    },
+
+    {
+        id: 48,
+        level: "C1",
+        category: "Communication",
+        word: "Substantial",
+        pronunciation: "sub-STAN-shul",
+        assamese: "উল্লেখযোগ্য পৰিমাণৰ",
+        hindi: "पर्याप्त / पर्याप्त मात्रा में",
+        meaning: "Large or important enough to have a noticeable effect.",
+        example: "The project requires substantial investment.",
+        exampleAssamese: "প্ৰকল্পটোৰ বাবে উল্লেখযোগ্য পৰিমাণৰ বিনিয়োগৰ প্ৰয়োজন।",
+        exampleHindi: "इस परियोजना के लिए पर्याप्त निवेश की आवश्यकता है।"
+    },
+
+    {
+        id: 49,
+        level: "C1",
+        category: "Personal Development",
+        word: "Transform",
+        pronunciation: "trans-FORM",
+        assamese: "ৰূপান্তৰ কৰা",
+        hindi: "बदल देना / रूपांतरित करना",
+        meaning: "To change something completely.",
+        example: "Education can transform people's lives.",
+        exampleAssamese: "শিক্ষাই মানুহৰ জীৱন ৰূপান্তৰিত কৰিব পাৰে।",
+        exampleHindi: "शिक्षा लोगों के जीवन को बदल सकती है।"
+    },
+
+    {
+        id: 50,
+        level: "C1",
+        category: "Personality",
+        word: "Resilient",
+        pronunciation: "ri-ZIL-yunt",
+        assamese: "প্ৰতিকূলতা অতিক্ৰম কৰিব পৰা",
+        hindi: "मुश्किलों से उबरने वाला",
+        meaning: "Able to recover quickly from difficulties.",
+        example: "Resilient people learn from their challenges.",
+        exampleAssamese: "প্ৰতিকূলতা অতিক্ৰম কৰিব পৰা মানুহে নিজৰ প্ৰত্যাহ্বানৰ পৰা শিকে।",
+        exampleHindi: "मुश्किलों से उबरने वाले लोग अपनी चुनौतियों से सीखते हैं।"
+    }
+
 ];
 
 
