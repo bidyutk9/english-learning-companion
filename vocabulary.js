@@ -300,6 +300,150 @@ const vocabularyDatabase = [
         exampleHindi: "मैं आमतौर पर जल्दी उठता हूँ।"
     }
 
+    /* ========================================================
+       B1 - INTERMEDIATE
+    ======================================================== */
+
+    {
+        id: 21,
+        level: "B1",
+        category: "Communication",
+        word: "Achieve",
+        pronunciation: "uh-CHEEV",
+        assamese: "অৰ্জন কৰা",
+        hindi: "प्राप्त करना",
+        meaning: "To succeed in reaching a goal.",
+        example: "You can achieve anything with hard work.",
+        exampleAssamese: "কঠোৰ পৰিশ্ৰমৰ দ্বাৰা তুমি যিকোনো লক্ষ্যত উপনীত হ'ব পাৰা।",
+        exampleHindi: "कड़ी मेहनत से तुम कुछ भी हासिल कर सकते हो।"
+    },
+
+    {
+        id: 22,
+        level: "B1",
+        category: "Personality",
+        word: "Confident",
+        pronunciation: "KON-fi-dent",
+        assamese: "আত্মবিশ্বাসী",
+        hindi: "आत्मविश्वासी",
+        meaning: "Feeling sure about your abilities.",
+        example: "She is confident about her future.",
+        exampleAssamese: "তাই নিজৰ ভৱিষ্যতৰ বিষয়ে আত্মবিশ্বাসী।",
+        exampleHindi: "वह अपने भविष्य को लेकर आत्मविश्वासी है।"
+    },
+
+    {
+        id: 23,
+        level: "B1",
+        category: "Education",
+        word: "Consider",
+        pronunciation: "kun-SID-er",
+        assamese: "বিবেচনা কৰা",
+        hindi: "विचार करना",
+        meaning: "To think carefully about something.",
+        example: "Please consider my suggestion.",
+        exampleAssamese: "অনুগ্ৰহ কৰি মোৰ পৰামৰ্শটো বিবেচনা কৰা।",
+        exampleHindi: "कृपया मेरे सुझाव पर विचार करें।"
+    },
+
+    {
+        id: 24,
+        level: "B1",
+        category: "Communication",
+        word: "Decision",
+        pronunciation: "di-SIZH-un",
+        assamese: "সিদ্ধান্ত",
+        hindi: "निर्णय",
+        meaning: "A choice made after thinking.",
+        example: "It was a difficult decision.",
+        exampleAssamese: "সেয়া এটা কঠিন সিদ্ধান্ত আছিল।",
+        exampleHindi: "वह एक कठिन निर्णय था।"
+    },
+
+    {
+        id: 25,
+        level: "B1",
+        category: "Daily Life",
+        word: "Environment",
+        pronunciation: "en-VY-run-ment",
+        assamese: "পৰিৱেশ",
+        hindi: "पर्यावरण",
+        meaning: "The surroundings in which people, animals and plants live.",
+        example: "We should protect our environment.",
+        exampleAssamese: "আমি আমাৰ পৰিৱেশ সুৰক্ষিত কৰা উচিত।",
+        exampleHindi: "हमें अपने पर्यावरण की रक्षा करनी चाहिए।"
+    },
+
+    {
+        id: 26,
+        level: "B1",
+        category: "Work",
+        word: "Experience",
+        pronunciation: "ik-SPEER-ee-ens",
+        assamese: "অভিজ্ঞতা",
+        hindi: "अनुभव",
+        meaning: "Knowledge or skill gained by doing something.",
+        example: "I have experience in teaching.",
+        exampleAssamese: "মোৰ শিক্ষাদানৰ অভিজ্ঞতা আছে।",
+        exampleHindi: "मुझे पढ़ाने का अनुभव है।"
+    },
+
+    {
+        id: 27,
+        level: "B1",
+        category: "Personality",
+        word: "Independent",
+        pronunciation: "in-di-PEN-dent",
+        assamese: "স্বাধীন",
+        hindi: "स्वतंत्र",
+        meaning: "Able to do things without depending on others.",
+        example: "She wants to become independent.",
+        exampleAssamese: "তাই স্বাৱলম্বী হ'ব বিচাৰে।",
+        exampleHindi: "वह आत्मनिर्भर बनना चाहती है।"
+    },
+
+    {
+        id: 28,
+        level: "B1",
+        category: "Communication",
+        word: "Opportunity",
+        pronunciation: "op-er-TOO-ni-tee",
+        assamese: "সুযোগ",
+        hindi: "अवसर",
+        meaning: "A situation that makes it possible to do something.",
+        example: "This is a great opportunity to learn.",
+        exampleAssamese: "এয়া শিকাৰ এক সুন্দৰ সুযোগ।",
+        exampleHindi: "यह सीखने का एक शानदार अवसर है।"
+    },
+
+    {
+        id: 29,
+        level: "B1",
+        category: "Work",
+        word: "Responsibility",
+        pronunciation: "ri-spon-si-BIL-i-tee",
+        assamese: "দায়িত্ব",
+        hindi: "जिम्मेदारी",
+        meaning: "A duty that you are expected to take care of.",
+        example: "Taking care of your family is a responsibility.",
+        exampleAssamese: "পৰিয়ালৰ যত্ন লোৱাটো এটা দায়িত্ব।",
+        exampleHindi: "अपने परिवार की देखभाल करना एक जिम्मेदारी है।"
+    },
+
+    {
+        id: 30,
+        level: "B1",
+        category: "Personal Development",
+        word: "Valuable",
+        pronunciation: "VAL-yoo-uh-bul",
+        assamese: "মূল্যৱান",
+        hindi: "मूल्यवान",
+        meaning: "Very useful or important.",
+        example: "Time is more valuable than money.",
+        exampleAssamese: "সময় ধনতকৈও অধিক মূল্যৱান।",
+        exampleHindi: "समय पैसे से भी अधिक मूल्यवान है।"
+    },
+
 ];
 
 
