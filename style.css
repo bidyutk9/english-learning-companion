@@ -1861,3 +1861,173 @@ body.dark-theme .vocabulary-actions .saved-button.active {
         width: 100%;
     }
 }
+
+/* ============================================================
+   GRAMMAR LEARNING CENTRE
+============================================================ */
+
+.grammar-section {
+    padding: 50px 20px;
+}
+
+.grammar-dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.grammar-stat {
+    padding: 22px;
+    text-align: center;
+    background: var(--card-bg, #ffffff);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.grammar-stat h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.grammar-controls {
+    max-width: 400px;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grammar-controls select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.grammar-lesson-card {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 28px;
+    border-radius: 14px;
+    background: var(--card-bg, #ffffff);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.grammar-lesson-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.grammar-icon {
+    font-size: 35px;
+}
+
+.grammar-lesson-heading h3 {
+    font-size: 23px;
+}
+
+.grammar-explanation,
+.grammar-translations,
+.grammar-example {
+    padding: 18px;
+    margin: 18px 0;
+    border-radius: 10px;
+    background: rgba(23, 107, 69, 0.06);
+    line-height: 1.8;
+}
+
+.grammar-explanation h4,
+.grammar-example h4 {
+    margin-bottom: 10px;
+}
+
+.grammar-translations p {
+    margin: 8px 0;
+}
+
+.grammar-quiz {
+    margin-top: 30px;
+}
+
+.grammar-quiz h3 {
+    margin-bottom: 12px;
+}
+
+.grammar-quiz > p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.grammar-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.grammar-option:hover {
+    background: rgba(23, 107, 69, 0.07);
+}
+
+.grammar-option input {
+    cursor: pointer;
+}
+
+.grammar-quiz button,
+.grammar-navigation button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #176b45;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.grammar-quiz button {
+    margin-top: 15px;
+}
+
+.grammar-quiz button:hover,
+.grammar-navigation button:hover {
+    opacity: 0.88;
+}
+
+.grammar-feedback {
+    margin-top: 18px;
+    line-height: 1.7;
+    font-weight: 600;
+}
+
+.grammar-navigation {
+    text-align: center;
+    margin: 25px auto;
+}
+
+.grammar-quiz button:disabled,
+.grammar-navigation button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .grammar-section {
+        padding: 35px 12px;
+    }
+
+    .grammar-lesson-card {
+        padding: 18px;
+    }
+
+    .grammar-lesson-heading h3 {
+        font-size: 19px;
+    }
+}
