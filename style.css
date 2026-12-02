@@ -3,29 +3,44 @@
    ENGLISH LEARNING COMPANION
    BIDYUTSCREATIONS
    Create • Inspire • Grow
-   English Learning with Assamese Support
+   English | Assamese | Hindi
 ============================================================ */
 
 
-/* ===================== 1. ROOT VARIABLES ===================== */
+/* ===================== 1. GLOBAL VARIABLES ===================== */
 
 :root {
     --primary: #176b45;
-    --primary-dark: #105235;
+    --primary-dark: #105337;
     --primary-light: #e8f5ed;
+
+    --secondary: #f0a33a;
+    --secondary-light: #fff4df;
 
     --background: #f5f8f6;
     --surface: #ffffff;
-    --surface-secondary: #f0f5f1;
+    --surface-alt: #f0f5f2;
 
-    --text: #25352c;
-    --muted: #738078;
+    --text: #26352d;
+    --text-light: #68766e;
 
-    --border: #e1e9e3;
+    --border: #dce7df;
 
-    --shadow: 0 5px 20px rgba(20, 70, 45, 0.07);
+    --success: #218653;
+    --success-light: #e6f6ed;
 
-    --radius: 16px;
+    --danger: #d94343;
+    --danger-light: #fff0f0;
+
+    --info: #2778b8;
+    --info-light: #eaf4fc;
+
+    --shadow: 0 5px 20px rgba(25, 65, 43, 0.07);
+    --shadow-hover: 0 10px 28px rgba(25, 65, 43, 0.12);
+
+    --radius: 14px;
+    --radius-small: 9px;
+
     --transition: 0.25s ease;
 }
 
@@ -33,9 +48,9 @@
 /* ===================== 2. RESET ===================== */
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 html {
@@ -47,2224 +62,1268 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     background: var(--background);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.65;
+    font-size: 16px;
     transition: background var(--transition), color var(--transition);
 }
 
 button,
-select {
+input,
+select,
+textarea {
     font: inherit;
 }
 
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
 }
 
 a {
-    color: inherit;
+    color: var(--primary);
     text-decoration: none;
 }
 
-
-/* ===================== 3. DARK THEME ===================== */
-
-body.dark-theme {
-    --background: #101a14;
-    --surface: #19251e;
-    --surface-secondary: #223128;
-
-    --text: #edf5ef;
-    --muted: #a3b4a8;
-
-    --border: #34463a;
-
-    --primary-light: #243d2e;
-
-    --shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-}
-
-
-/* ===================== 4. HEADER ===================== */
-
-.main-header {
-    width: 100%;
-    min-height: 78px;
-    padding: 14px 5%;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 230px;
-}
-
-.brand-icon {
-    width: 46px;
-    height: 46px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 13px;
-
-    background: var(--primary);
-    color: #ffffff;
-
-    font-size: 25px;
-    font-weight: 800;
-}
-
-.brand h1 {
-    font-size: 16px;
-    line-height: 1.3;
-}
-
-.brand p {
-    color: var(--primary);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-top: 3px;
-}
-
-.main-navigation {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-.main-navigation a {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-    transition: color var(--transition);
-}
-
-.main-navigation a:hover,
-.main-navigation a.active {
-    color: var(--primary);
-}
-
-.header-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.header-controls select {
-    max-width: 120px;
-    padding: 9px 10px;
-
-    background: var(--surface);
-    color: var(--text);
-
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    outline: none;
-    cursor: pointer;
-}
-
-.theme-toggle {
-    width: 40px;
-    height: 40px;
-
-    border: 1px solid var(--border);
-    border-radius: 10px;
-
-    background: var(--surface-secondary);
-    color: var(--text);
-
-    cursor: pointer;
-    font-size: 18px;
-}
-
-
-/* ===================== 5. HERO SECTION ===================== */
-
-.hero-section {
-    margin: 35px 5%;
-    min-height: 360px;
-
-    padding: 55px 6%;
-
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    align-items: center;
-    gap: 30px;
-
-    background: linear-gradient(120deg, #e5f5e9, #f3faf5);
-
-    border-radius: 24px;
-    overflow: hidden;
-}
-
-.dark-theme .hero-section {
-    background: linear-gradient(120deg, #203b2a, #19251e);
-}
-
-.welcome-label,
-.section-label {
-    display: inline-block;
-
-    color: var(--primary);
-
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-
-    margin-bottom: 13px;
-}
-
-.hero-content h2 {
-    color: #174c32;
-    font-size: clamp(32px, 4vw, 50px);
-    line-height: 1.2;
-    margin-bottom: 18px;
-}
-
-.dark-theme .hero-content h2 {
-    color: #b7e9c8;
-}
-
-.hero-content > p {
-    max-width: 580px;
-    color: #5b7162;
-    font-size: 15px;
-    margin-bottom: 25px;
-}
-
-.dark-theme .hero-content > p {
-    color: #c0d0c5;
-}
-
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.primary-button,
-.secondary-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 12px 23px;
-
-    border-radius: 10px;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    transition: transform var(--transition), background var(--transition);
-}
-
-.primary-button {
-    background: var(--primary);
-    color: #ffffff;
-}
-
-.primary-button:hover {
-    background: var(--primary-dark);
-    transform: translateY(-2px);
-}
-
-.secondary-button {
-    background: #ffffff;
-    color: var(--primary);
-    border: 1px solid #cfe2d4;
-}
-
-.secondary-button:hover {
-    transform: translateY(-2px);
-}
-
-.hero-illustration {
-    min-height: 230px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    position: relative;
-}
-
-.learning-card {
-    width: 220px;
-    padding: 28px 20px;
-
-    background: #ffffff;
-    border-radius: 20px;
-
-    box-shadow: 0 15px 35px rgba(25, 85, 50, 0.13);
-
-    text-align: center;
-    transform: rotate(-4deg);
-}
-
-.learning-icon {
-    display: block;
-    font-size: 50px;
-    margin-bottom: 10px;
-}
-
-.learning-card h3 {
-    color: #205d3c;
-    font-size: 19px;
-}
-
-.learning-card p {
-    color: #7b8b80;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.floating-word {
-    position: absolute;
-
-    padding: 9px 15px;
-
-    background: #ffffff;
-    color: var(--primary);
-
-    border-radius: 10px;
-
-    font-size: 12px;
-    font-weight: 800;
-
-    box-shadow: var(--shadow);
-}
-
-.word-one {
-    top: 15px;
-    right: 8%;
-    transform: rotate(5deg);
-}
-
-.word-two {
-    bottom: 10px;
-    left: 0;
-    transform: rotate(-4deg);
-}
-
-
-/* ===================== 6. STATISTICS ===================== */
-
-.stats-section {
-    margin: 0 5% 45px;
-
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 17px;
-}
-
-.stat-card {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-
-    padding: 22px;
-
-    background: var(--surface);
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-}
-
-.stat-card > span {
-    width: 47px;
-    height: 47px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--primary-light);
-    border-radius: 13px;
-
-    font-size: 23px;
-}
-
-.stat-card h3 {
-    font-size: 23px;
-    color: var(--primary);
-    line-height: 1.3;
-}
-
-.stat-card p {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-
-/* ===================== 7. CONTENT SECTIONS ===================== */
-
-.content-section {
-    margin: 55px 5%;
-}
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    margin-bottom: 25px;
-}
-
-.section-heading h2 {
-    font-size: 27px;
-    margin-bottom: 5px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-
-/* ===================== 8. LEARNING LEVELS ===================== */
-
-.level-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 15px;
-}
-
-.level-card {
-    padding: 22px 17px;
-
-    text-align: left;
-
-    background: var(--surface);
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-
-    cursor: pointer;
-
-    transition: transform var(--transition), border var(--transition), background var(--transition);
-}
-
-.level-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--primary);
-}
-
-.level-card.active {
-    background: var(--primary-light);
-    border: 2px solid var(--primary);
-}
-
-.level-number {
-    display: inline-block;
-
-    padding: 5px 11px;
-
-    background: var(--primary);
-    color: #ffffff;
-
-    border-radius: 7px;
-
-    font-size: 13px;
-    font-weight: 800;
-
-    margin-bottom: 13px;
-}
-
-.level-card h3 {
-    font-size: 16px;
-    margin-bottom: 6px;
-}
-
-.level-card p {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-
-/* ===================== 9. COURSE CARDS ===================== */
-
-.course-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.course-card {
-    padding: 25px;
-
-    background: var(--surface);
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-
-    transition: transform var(--transition), border var(--transition);
-}
-
-.course-card:hover {
-    transform: translateY(-5px);
-    border-color: #a6cdb3;
-}
-
-.course-icon {
-    width: 55px;
-    height: 55px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 15px;
-
-    font-size: 27px;
-
-    margin-bottom: 18px;
-}
-
-.vocabulary-icon {
-    background: #e8f2ff;
-}
-
-.grammar-icon {
-    background: #f0eaff;
-}
-
-.conversation-icon {
-    background: #fff1dc;
-}
-
-.listening-icon {
-    background: #e3f5f1;
-}
-
-.speaking-icon {
-    background: #ffe8ed;
-}
-
-.writing-icon {
-    background: #fff4d9;
-}
-
-.quiz-icon {
-    background: #eeeaff;
-}
-
-.course-card h3 {
-    font-size: 18px;
-    margin-bottom: 9px;
-}
-
-.course-card p {
-    min-height: 48px;
-
-    color: var(--muted);
-    font-size: 13px;
-
-    margin-bottom: 18px;
-}
-
-.course-link {
-    display: inline-block;
-
-    color: var(--primary);
-
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.course-link:hover {
+a:hover {
     text-decoration: underline;
 }
 
-
-/* ===================== 10. DAILY PRACTICE ===================== */
-
-.daily-section {
-    margin: 55px 5%;
-    padding: 45px 5%;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-
-    background: linear-gradient(110deg, #176b45, #23865a);
-
-    border-radius: 22px;
-
-    color: #ffffff;
-    overflow: hidden;
-}
-
-.daily-content {
-    max-width: 620px;
-}
-
-.daily-section .section-label {
-    color: #c5efd3;
-}
-
-.daily-content h2 {
-    font-size: 30px;
-    line-height: 1.3;
-    margin-bottom: 15px;
-}
-
-.daily-content p {
-    color: #e0f1e5;
-    font-size: 14px;
-    margin-bottom: 23px;
-}
-
-.daily-section .primary-button {
-    background: #ffffff;
-    color: var(--primary);
-}
-
-.daily-section .primary-button:hover {
-    background: #e9f6ed;
-}
-
-.daily-decoration {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-
-    transform: rotate(-7deg);
-}
-
-.daily-decoration span {
-    padding: 10px 25px;
-
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-
-    border-radius: 10px;
-
-    font-size: 19px;
-    font-weight: 800;
-}
-
-
-/* ===================== 11. PROGRESS CARD ===================== */
-
-.progress-card {
-    padding: 28px;
-
-    background: var(--surface);
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-}
-
-.progress-info {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-
-    margin-bottom: 18px;
-}
-
-.progress-info h3 {
-    font-size: 17px;
-}
-
-.progress-info p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 4px;
-}
-
-.progress-info strong {
-    color: var(--primary);
-    font-size: 23px;
-}
-
-.progress-track {
-    width: 100%;
-    height: 12px;
-
-    background: var(--surface-secondary);
-    border-radius: 20px;
-
-    overflow: hidden;
-}
-
-.progress-fill {
-    width: 0%;
-    height: 100%;
-
-    background: linear-gradient(90deg, #176b45, #54b77d);
-
-    border-radius: 20px;
-
-    transition: width 0.5s ease;
-}
-
-
-/* ===================== 12. FOOTER ===================== */
-
-.main-footer {
-    margin-top: 70px;
-    padding: 40px 5%;
-
-    background: #142b20;
-    color: #ffffff;
-
-    text-align: center;
-}
-
-.footer-brand h2 {
-    font-size: 19px;
-    letter-spacing: 2px;
-}
-
-.footer-brand p {
-    color: #b6dfc4;
-    font-size: 13px;
-    margin-top: 5px;
-}
-
-.copyright-notice {
-    margin-top: 27px;
-    font-size: 13px;
-}
-
-.copyright-credit {
-    margin-top: 8px;
-    font-size: 13px;
-    color: #d2e5d8;
-}
-
-.copyright-warning {
-    max-width: 700px;
-    margin: 17px auto 0;
-
-    color: #a9c1b1;
-    font-size: 11px;
-}
-
-
-/* ===================== 13. RESPONSIVE TABLET ===================== */
-
-@media (max-width: 1000px) {
-
-    .main-header {
-        flex-wrap: wrap;
-    }
-
-    .main-navigation {
-        order: 3;
-        width: 100%;
-
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-
-    .hero-section {
-        grid-template-columns: 1fr 0.7fr;
-        padding: 40px;
-    }
-
-    .stats-section {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .level-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .course-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-
-/* ===================== 14. RESPONSIVE MOBILE ===================== */
-
-@media (max-width: 650px) {
-
-    html {
-        scroll-padding-top: 145px;
-    }
-
-    .main-header {
-        padding: 12px 4%;
-        gap: 12px;
-    }
-
-    .brand {
-        min-width: 0;
-        flex: 1;
-    }
-
-    .brand-icon {
-        width: 39px;
-        height: 39px;
-        font-size: 21px;
-    }
-
-    .brand h1 {
-        font-size: 13px;
-    }
-
-    .brand p {
-        font-size: 9px;
-    }
-
-    .main-navigation {
-        gap: 15px;
-        padding-bottom: 4px;
-    }
-
-    .main-navigation a {
-        font-size: 12px;
-    }
-
-    .header-controls select {
-        max-width: 95px;
-        font-size: 12px;
-    }
-
-    .theme-toggle {
-        width: 35px;
-        height: 35px;
-    }
-
-    .hero-section {
-        margin: 20px 4%;
-        padding: 32px 23px;
-
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-
-    .hero-content h2 {
-        font-size: 34px;
-    }
-
-    .hero-content > p {
-        font-size: 13px;
-    }
-
-    .hero-buttons {
-        justify-content: center;
-    }
-
-    .hero-illustration {
-        min-height: 210px;
-    }
-
-    .stats-section {
-        margin: 0 4% 35px;
-        gap: 10px;
-    }
-
-    .stat-card {
-        padding: 13px 10px;
-        gap: 9px;
-    }
-
-    .stat-card > span {
-        width: 37px;
-        height: 37px;
-        font-size: 18px;
-    }
-
-    .stat-card h3 {
-        font-size: 19px;
-    }
-
-    .stat-card p {
-        font-size: 10px;
-    }
-
-    .content-section {
-        margin: 40px 4%;
-    }
-
-    .section-heading h2 {
-        font-size: 22px;
-    }
-
-    .section-heading p {
-        font-size: 12px;
-    }
-
-    .level-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .level-card {
-        padding: 17px 13px;
-    }
-
-    .level-card h3 {
-        font-size: 14px;
-    }
-
-    .level-card p {
-        font-size: 11px;
-    }
-
-    .course-grid {
-        grid-template-columns: 1fr;
-        gap: 13px;
-    }
-
-    .course-card {
-        padding: 20px;
-    }
-
-    .course-card p {
-        min-height: 0;
-    }
-
-    .daily-section {
-        margin: 40px 4%;
-        padding: 32px 23px;
-
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .daily-content h2 {
-        font-size: 25px;
-    }
-
-    .daily-decoration {
-        flex-direction: row;
-        flex-wrap: wrap;
-        transform: none;
-    }
-
-    .daily-decoration span {
-        font-size: 13px;
-        padding: 8px 13px;
-    }
-
-    .progress-card {
-        padding: 20px;
-    }
-
-    .progress-info h3 {
-        font-size: 15px;
-    }
-
-    .progress-info strong {
-        font-size: 19px;
-    }
-
-    .main-footer {
-        padding: 32px 5%;
-    }
-
-}
-
-
-/* ===================== 15. SMALL MOBILE ===================== */
-
-@media (max-width: 380px) {
-
-    .brand h1 {
-        font-size: 11px;
-    }
-
-    .main-navigation {
-        gap: 11px;
-    }
-
-    .main-navigation a {
-        font-size: 11px;
-    }
-
-    .header-controls {
-        gap: 5px;
-    }
-
-    .header-controls select {
-        max-width: 83px;
-        padding: 7px 5px;
-    }
-
-    .stats-section {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-
-/* ===================== 16. ACCESSIBILITY ===================== */
-
-button:focus-visible,
-a:focus-visible,
-select:focus-visible {
-    outline: 3px solid #66b889;
-    outline-offset: 3px;
-}
-
-::selection {
-    background: #176b45;
-    color: #ffffff;
-}
-
-/* ============================================================
-   VOCABULARY BUILDER
-   BIDYUTSCREATIONS
-============================================================ */
-
-
-/* ===================== MAIN SECTION ===================== */
-
-.vocabulary-section {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 70px 5%;
-    scroll-margin-top: 90px;
-}
-
-
-/* ===================== SUMMARY STATISTICS ===================== */
-
-.vocabulary-summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin: 30px 0;
-}
-
-.vocabulary-stat {
-    background: var(--card-bg, #ffffff);
-    border: 1px solid var(--border-color, #e5e7eb);
-    border-radius: 14px;
-    padding: 24px 18px;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-}
-
-.vocabulary-stat strong {
-    display: block;
-    font-size: 30px;
-    font-weight: 800;
-    color: var(--primary-color, #176b45);
-    margin-bottom: 7px;
-}
-
-.vocabulary-stat span {
-    font-size: 14px;
-    color: var(--text-secondary, #666666);
-}
-
-
-/* ===================== LEVEL SELECTION ===================== */
-
-.vocabulary-levels {
-    margin: 35px 0 25px;
-}
-
-.vocabulary-levels h3 {
-    font-size: 19px;
-    margin-bottom: 16px;
-}
-
-.vocabulary-level-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.vocabulary-level {
-    border: 1px solid var(--border-color, #dddddd);
-    background: var(--card-bg, #ffffff);
-    color: var(--text-color, #222222);
-    border-radius: 9px;
-    padding: 12px 17px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.vocabulary-level:hover {
-    border-color: var(--primary-color, #176b45);
-    transform: translateY(-2px);
-}
-
-.vocabulary-level.active {
-    background: var(--primary-color, #176b45);
-    border-color: var(--primary-color, #176b45);
-    color: #ffffff;
-}
-
-
-/* ===================== SEARCH BAR ===================== */
-
-.vocabulary-search {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 25px 0;
-}
-
-.vocabulary-search input {
-    flex: 1;
-    min-width: 0;
-    padding: 15px 17px;
-    border: 1px solid var(--border-color, #dddddd);
-    border-radius: 10px;
-    background: var(--card-bg, #ffffff);
-    color: var(--text-color, #222222);
-    font-size: 15px;
-    outline: none;
-}
-
-.vocabulary-search input:focus {
-    border-color: var(--primary-color, #176b45);
-    box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.10);
-}
-
-.vocabulary-search button {
-    padding: 15px 20px;
-    border: none;
-    border-radius: 10px;
-    background: var(--primary-color, #176b45);
-    color: #ffffff;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.vocabulary-search button:hover {
-    opacity: 0.88;
-}
-
-
-/* ===================== VOCABULARY FILTERS ===================== */
-
-.vocabulary-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 25px 0;
-}
-
-.vocabulary-filter {
-    border: 1px solid var(--border-color, #dddddd);
-    background: var(--card-bg, #ffffff);
-    color: var(--text-color, #222222);
-    border-radius: 30px;
-    padding: 10px 18px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.vocabulary-filter:hover {
-    border-color: var(--primary-color, #176b45);
-}
-
-.vocabulary-filter.active {
-    background: var(--primary-color, #176b45);
-    border-color: var(--primary-color, #176b45);
-    color: #ffffff;
-}
-
-
-/* ===================== RESULTS HEADING ===================== */
-
-.vocabulary-results-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin: 30px 0 18px;
-}
-
-.vocabulary-results-heading h3 {
-    font-size: 21px;
-}
-
-.vocabulary-results-heading span {
-    color: var(--text-secondary, #666666);
-    font-size: 14px;
-}
-
-
-/* ===================== VOCABULARY GRID ===================== */
-
-.vocabulary-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
-}
-
-
-/* ===================== WORD CARD ===================== */
-
-.vocabulary-card {
-    background: var(--card-bg, #ffffff);
-    border: 1px solid var(--border-color, #e5e7eb);
-    border-radius: 15px;
-    padding: 23px;
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.vocabulary-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.08);
-}
-
-.vocabulary-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.vocabulary-card-header h3 {
-    font-size: 23px;
-    color: var(--primary-color, #176b45);
-}
-
-.vocabulary-card-level {
-    background: rgba(23, 107, 69, 0.10);
-    color: var(--primary-color, #176b45);
-    border-radius: 20px;
-    padding: 5px 10px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.vocabulary-category {
-    color: var(--text-secondary, #666666);
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.vocabulary-pronunciation {
-    color: var(--text-secondary, #666666);
-    font-size: 13px;
-}
-
-.vocabulary-meaning {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-color, #222222);
-}
-
-.vocabulary-translation {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.vocabulary-translation > div {
-    background: var(--soft-bg, #f5f8f6);
-    border-radius: 9px;
-    padding: 12px;
-}
-
-.vocabulary-translation small {
-    display: block;
-    color: var(--text-secondary, #666666);
-    font-size: 11px;
-    margin-bottom: 5px;
-}
-
-.vocabulary-translation p {
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.6;
-}
-
-.vocabulary-example {
-    border-left: 3px solid var(--primary-color, #176b45);
-    padding: 10px 13px;
-    background: var(--soft-bg, #f5f8f6);
-    border-radius: 0 8px 8px 0;
-}
-
-.vocabulary-example strong {
-    display: block;
-    font-size: 12px;
-    margin-bottom: 6px;
-}
-
-.vocabulary-example p {
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 5px;
-}
-
-.vocabulary-example small {
-    display: block;
-    color: var(--text-secondary, #666666);
-    line-height: 1.6;
-    margin-top: 4px;
-}
-
-
-/* ===================== CARD ACTIONS ===================== */
-
-.vocabulary-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: auto;
-    padding-top: 8px;
-}
-
-.vocabulary-actions button {
-    flex: 1;
-    min-width: 100px;
-    border: 1px solid var(--border-color, #dddddd);
-    background: var(--card-bg, #ffffff);
-    color: var(--text-color, #222222);
-    border-radius: 8px;
-    padding: 11px 9px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.vocabulary-actions button:hover {
-    border-color: var(--primary-color, #176b45);
-}
-
-.vocabulary-actions .learned-button,
-.vocabulary-actions .learned-button.active {
-    background: var(--primary-color, #176b45);
-    border-color: var(--primary-color, #176b45);
-    color: #ffffff;
-}
-
-.vocabulary-actions .saved-button.active {
-    background: #fff5df;
-    border-color: #e5a62c;
-    color: #95620b;
-}
-
-
-/* ===================== EMPTY MESSAGE ===================== */
-
-.vocabulary-empty {
-    text-align: center;
-    padding: 45px 20px;
-    border: 1px dashed var(--border-color, #dddddd);
-    border-radius: 13px;
-    margin: 20px 0;
-}
-
-.vocabulary-empty h3 {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.vocabulary-empty p {
-    color: var(--text-secondary, #666666);
-    font-size: 14px;
+img {
+    max-width: 100%;
 }
 
-.vocabulary-empty[hidden] {
+[hidden] {
     display: none !important;
 }
 
-
-/* ===================== PAGINATION ===================== */
-
-.vocabulary-pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-top: 35px;
-}
-
-.vocabulary-pagination button {
-    background: var(--primary-color, #176b45);
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 11px 18px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.vocabulary-pagination button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-.vocabulary-pagination span {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-secondary, #666666);
-}
-
-
-/* ===================== ACCESSIBILITY ===================== */
-
-.vocabulary-section button:focus-visible,
-.vocabulary-section input:focus-visible {
+:focus-visible {
     outline: 3px solid rgba(23, 107, 69, 0.35);
     outline-offset: 3px;
 }
 
 
-/* ===================== DARK MODE ===================== */
+/* ===================== 3. HEADER ===================== */
 
-body.dark-theme .vocabulary-stat,
-body.dark-theme .vocabulary-card,
-body.dark-theme .vocabulary-level,
-body.dark-theme .vocabulary-filter,
-body.dark-theme .vocabulary-search input,
-body.dark-theme .vocabulary-actions button {
-    background: var(--card-bg, #202a25);
-    color: var(--text-color, #f1f5f2);
-    border-color: var(--border-color, #39463f);
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 
-body.dark-theme .vocabulary-level.active,
-body.dark-theme .vocabulary-filter.active,
-body.dark-theme .vocabulary-actions .learned-button.active {
-    background: var(--primary-color, #176b45);
+.header-container {
+    width: min(1200px, 94%);
+    margin: auto;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+}
+
+.logo,
+.brand {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 0.4px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.main-navigation a,
+.main-navigation button {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.main-navigation a:hover,
+.main-navigation button:hover,
+.main-navigation .active {
+    background: var(--primary-light);
+    color: var(--primary);
+    text-decoration: none;
+}
+
+#supportLanguage {
+    width: auto;
+    min-width: 115px;
+}
+
+#themeToggle {
+    min-width: 42px;
+    padding: 9px 12px;
+}
+
+
+/* ===================== 4. MAIN CONTAINER ===================== */
+
+main {
+    width: min(1200px, 94%);
+    margin: 30px auto 60px;
+}
+
+section {
+    scroll-margin-top: 105px;
+}
+
+.section {
+    margin-bottom: 45px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2,
+.section-title {
+    color: var(--primary);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin-bottom: 6px;
+}
+
+.section-heading p,
+.section-description {
+    color: var(--text-light);
+}
+
+
+/* ===================== 5. HERO ===================== */
+
+.hero {
+    background: linear-gradient(135deg, #176b45, #0e4e36);
+    color: #ffffff;
+    padding: clamp(30px, 6vw, 65px);
+    border-radius: 22px;
+    margin-bottom: 35px;
+    box-shadow: var(--shadow);
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    max-width: 800px;
+}
+
+.hero p {
+    max-width: 760px;
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 20px;
+}
+
+.hero .button,
+.hero button {
+    background: #ffffff;
+    color: var(--primary);
+}
+
+.hero .button:hover,
+.hero button:hover {
+    background: #eaf5ee;
+}
+
+
+/* ===================== 6. BUTTONS ===================== */
+
+button,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+button:hover,
+.button:hover {
+    background: var(--primary-dark);
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+button.secondary,
+.button.secondary {
+    background: var(--surface-alt);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+button.secondary:hover,
+.button.secondary:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+button.danger,
+.button.danger {
+    background: var(--danger);
+}
+
+button.danger:hover,
+.button.danger:hover {
+    background: #b82d2d;
+}
+
+button.success,
+.button.success {
+    background: var(--success);
+}
+
+.button-group,
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+
+/* ===================== 7. DASHBOARD ===================== */
+
+.dashboard,
+.stats-grid,
+.progress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.stat-card,
+.dashboard-card,
+.progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card h3,
+.dashboard-card h3,
+.progress-card h3 {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.stat-card strong,
+.dashboard-card strong,
+.progress-card strong {
+    display: block;
+    font-size: 1.9rem;
+    color: var(--primary);
+    line-height: 1.3;
+}
+
+
+/* ===================== 8. LEARNING LEVELS ===================== */
+
+.level-grid,
+.levels-grid,
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+}
+
+.level-card,
+.course-card {
+    text-align: left;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: block;
+    width: 100%;
+}
+
+.level-card h3,
+.course-card h3 {
+    color: var(--primary);
+    font-size: 1.15rem;
+    margin-bottom: 7px;
+}
+
+.level-card p,
+.course-card p {
+    color: var(--text-light);
+    font-size: 0.92rem;
+}
+
+.level-card:hover,
+.course-card:hover,
+.level-card.active,
+.level-card.selected {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--text);
+}
+
+
+/* ===================== 9. GENERAL CONTENT CARDS ===================== */
+
+.card,
+.content-card,
+.learning-card,
+.exercise-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 3vw, 28px);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.card h2,
+.card h3,
+.content-card h2,
+.content-card h3,
+.exercise-card h2,
+.exercise-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.card p,
+.content-card p,
+.exercise-card p {
+    margin-bottom: 10px;
+}
+
+
+/* ===================== 10. FORMS ===================== */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 13px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    outline: none;
+    transition: border var(--transition), box-shadow var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+select {
+    cursor: pointer;
+}
+
+
+/* ===================== 11. VOCABULARY ===================== */
+
+.vocabulary-controls,
+.filter-controls,
+.search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.vocabulary-controls input,
+.search-controls input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.vocabulary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 17px;
+}
+
+.vocabulary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.vocabulary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.vocabulary-card h3 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.vocabulary-card p {
+    margin: 7px 0;
+}
+
+.vocabulary-card .meaning,
+.vocabulary-meaning {
+    font-weight: 600;
+}
+
+.vocabulary-card .pronunciation,
+.pronunciation-text {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.vocabulary-card .example {
+    background: var(--surface-alt);
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-style: italic;
+}
+
+.vocabulary-card button {
+    margin: 10px 5px 0 0;
+}
+
+.vocabulary-levels,
+.vocabulary-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.vocabulary-levels button,
+.vocabulary-filters button {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.vocabulary-levels button.active,
+.vocabulary-filters button.active {
+    background: var(--primary);
     color: #ffffff;
 }
 
-body.dark-theme .vocabulary-translation > div,
-body.dark-theme .vocabulary-example {
-    background: var(--soft-bg, #29352e);
+.vocabulary-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
 }
 
-body.dark-theme .vocabulary-actions .saved-button.active {
-    background: #4b3c20;
-    color: #ffdc91;
-    border-color: #98752f;
+#vocabularyEmptyMessage {
+    text-align: center;
+    padding: 25px;
+    color: var(--text-light);
+}
+
+#vocabularyResultCount {
+    color: var(--text-light);
+    margin-bottom: 12px;
 }
 
 
-/* ===================== RESPONSIVE DESIGN ===================== */
+/* ===================== 12. FLASHCARDS ===================== */
 
-@media (max-width: 768px) {
+.flashcard-container {
+    max-width: 650px;
+    margin: 25px auto;
+    perspective: 1000px;
+}
 
-    .vocabulary-section {
-        padding: 50px 5%;
+.flashcard {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    min-height: 250px;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.flashcard h2 {
+    color: var(--primary);
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    margin-bottom: 12px;
+}
+
+.flashcard-back {
+    display: none;
+    width: 100%;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.flashcard-back.show {
+    display: block;
+}
+
+.flashcard-back p {
+    margin-bottom: 9px;
+}
+
+.flashcard-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+
+/* ===================== 13. LISTENING ===================== */
+
+.listening-container,
+.listening-card,
+.pronunciation-container,
+.grammar-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 4vw, 30px);
+    box-shadow: var(--shadow);
+}
+
+.listening-sentence,
+.pronunciation-sentence {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 18px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    margin: 20px 0;
+}
+
+
+/* ===================== 14. OPTIONS AND ANSWERS ===================== */
+
+.option-list,
+.options-list,
+#listeningOptions,
+#grammarOptions,
+#conversationOptions,
+#quizOptions,
+#readingOptions,
+#dailyOptions {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.option-list button,
+.options-list button,
+#listeningOptions button,
+#grammarOptions button,
+#conversationOptions button,
+#quizOptions button,
+#readingOptions button,
+#dailyOptions button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+    padding: 13px 15px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-weight: 500;
+}
+
+.option-list button:hover,
+.options-list button:hover,
+#listeningOptions button:hover,
+#grammarOptions button:hover,
+#conversationOptions button:hover,
+#quizOptions button:hover,
+#readingOptions button:hover,
+#dailyOptions button:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: none;
+}
+
+.option-list button.selected,
+.options-list button.selected,
+#listeningOptions button.selected,
+#grammarOptions button.selected,
+#conversationOptions button.selected,
+#quizOptions button.selected,
+#readingOptions button.selected,
+#dailyOptions button.selected {
+    background: var(--info-light);
+    border-color: var(--info);
+    color: var(--info);
+}
+
+.option-list button.correct,
+.options-list button.correct,
+#listeningOptions button.correct,
+#grammarOptions button.correct,
+#conversationOptions button.correct,
+#quizOptions button.correct,
+#readingOptions button.correct,
+#dailyOptions button.correct {
+    background: var(--success-light);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.option-list button.incorrect,
+.options-list button.incorrect,
+#listeningOptions button.incorrect,
+#grammarOptions button.incorrect,
+#conversationOptions button.incorrect,
+#quizOptions button.incorrect,
+#readingOptions button.incorrect,
+#dailyOptions button.incorrect {
+    background: var(--danger-light);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+
+/* ===================== 15. FEEDBACK ===================== */
+
+.feedback,
+#listeningFeedback,
+#grammarFeedback,
+#conversationFeedback,
+#quizFeedback,
+#readingFeedback,
+#dailyFeedback,
+#pronunciationFeedback,
+#writingFeedback,
+#progressMessage,
+#settingsMessage {
+    padding: 12px 15px;
+    border-radius: 9px;
+    margin: 15px 0;
+    color: var(--text);
+    background: var(--surface-alt);
+}
+
+.feedback.success,
+.feedback.correct {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.feedback.error,
+.feedback.incorrect {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+
+/* ===================== 16. GRAMMAR ===================== */
+
+.grammar-explanation {
+    background: var(--surface-alt);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 15px 0;
+}
+
+.grammar-example {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-style: italic;
+}
+
+
+/* ===================== 17. CONVERSATIONS ===================== */
+
+.dialogue-box,
+#conversationDialogue {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.dialogue-line {
+    background: var(--surface-alt);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--primary);
+}
+
+.dialogue-line strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.dialogue-line p {
+    margin-bottom: 5px;
+}
+
+.dialogue-line button {
+    margin-top: 8px;
+    padding: 6px 11px;
+    font-size: 0.85rem;
+}
+
+.translation {
+    color: var(--text-light);
+    font-size: 0.93rem;
+    margin-top: 5px;
+}
+
+
+/* ===================== 18. PRONUNCIATION ===================== */
+
+.pronunciation-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+#pronunciationTranscript {
+    min-height: 60px;
+    background: var(--surface-alt);
+    border-radius: 8px;
+    padding: 13px;
+    margin-top: 12px;
+}
+
+
+/* ===================== 19. WRITING ===================== */
+
+.writing-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 4vw, 30px);
+    box-shadow: var(--shadow);
+}
+
+#writingAnswer {
+    min-height: 180px;
+    line-height: 1.7;
+}
+
+#writingWordCount {
+    display: block;
+    color: var(--text-light);
+    text-align: right;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.sample-answer {
+    background: var(--success-light);
+    border-left: 4px solid var(--success);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 18px;
+}
+
+#writingSample {
+    background: var(--success-light);
+    border-left: 4px solid var(--success);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 18px;
+}
+
+#writingSample h4 {
+    color: var(--success);
+    margin-bottom: 8px;
+}
+
+
+/* ===================== 20. QUIZ ===================== */
+
+.quiz-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 4vw, 30px);
+    box-shadow: var(--shadow);
+}
+
+.quiz-progress,
+.exercise-progress {
+    color: var(--text-light);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.quiz-score {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+#quizExplanation {
+    background: var(--info-light);
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 15px;
+}
+
+
+/* ===================== 21. READING ===================== */
+
+.reading-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 4vw, 30px);
+    box-shadow: var(--shadow);
+}
+
+.reading-passage,
+#readingPassage {
+    background: var(--surface-alt);
+    border-radius: 10px;
+    padding: 20px;
+    line-height: 1.9;
+    margin: 18px 0;
+    white-space: pre-line;
+}
+
+.reading-passage p,
+#readingPassage p {
+    margin-bottom: 12px;
+}
+
+#readingTitle {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+
+/* ===================== 22. DAILY CHALLENGE ===================== */
+
+.daily-challenge,
+.daily-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 4vw, 30px);
+    box-shadow: var(--shadow);
+}
+
+#dailyStatus {
+    background: var(--secondary-light);
+    color: #89570c;
+    padding: 12px 15px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+
+/* ===================== 23. PROGRESS ===================== */
+
+.progress-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 4vw, 30px);
+    box-shadow: var(--shadow);
+}
+
+.progress-bar {
+    height: 12px;
+    background: var(--surface-alt);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.progress-stat {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* ===================== 24. SETTINGS ===================== */
+
+.settings-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 4vw, 30px);
+    box-shadow: var(--shadow);
+    max-width: 800px;
+}
+
+.settings-group {
+    margin-bottom: 22px;
+}
+
+.settings-group label {
+    margin-bottom: 8px;
+}
+
+.settings-group input,
+.settings-group select {
+    max-width: 100%;
+}
+
+.settings-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+/* ===================== 25. EMPTY STATES ===================== */
+
+.empty-state,
+.no-results,
+.empty-message {
+    text-align: center;
+    color: var(--text-light);
+    padding: 30px 15px;
+}
+
+
+/* ===================== 26. FOOTER ===================== */
+
+footer {
+    background: #123f2d;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 60px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    color: #ffffff;
+}
+
+.copyright-notice {
+    font-size: 0.9rem;
+}
+
+.copyright-credit {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+
+/* ===================== 27. DARK THEME ===================== */
+
+body.dark-theme,
+body.dark-mode {
+    --background: #111a15;
+    --surface: #1b2921;
+    --surface-alt: #24362b;
+
+    --text: #e7f0e9;
+    --text-light: #b1c1b6;
+
+    --border: #354b3d;
+
+    --primary: #75c99a;
+    --primary-dark: #55ad7d;
+    --primary-light: #263f30;
+
+    --secondary-light: #44371f;
+
+    --success: #72d49a;
+    --success-light: #203c2b;
+
+    --danger: #ff8585;
+    --danger-light: #442626;
+
+    --info: #83c4f4;
+    --info-light: #21394b;
+
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme header,
+body.dark-mode header {
+    background: var(--surface);
+}
+
+body.dark-theme .hero,
+body.dark-mode .hero {
+    background: linear-gradient(135deg, #173d2b, #102d20);
+}
+
+body.dark-theme .hero p,
+body.dark-mode .hero p {
+    color: #d7e9dc;
+}
+
+body.dark-theme .level-card:hover,
+body.dark-theme .course-card:hover,
+body.dark-mode .level-card:hover,
+body.dark-mode .course-card:hover {
+    color: var(--text);
+}
+
+body.dark-theme .main-navigation a,
+body.dark-theme .main-navigation button,
+body.dark-mode .main-navigation a,
+body.dark-mode .main-navigation button {
+    color: var(--text);
+}
+
+body.dark-theme .main-navigation a:hover,
+body.dark-theme .main-navigation .active,
+body.dark-mode .main-navigation a:hover,
+body.dark-mode .main-navigation .active {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+body.dark-theme footer,
+body.dark-mode footer {
+    background: #0b2016;
+}
+
+body.dark-theme #dailyStatus,
+body.dark-mode #dailyStatus {
+    color: #ffe1a0;
+}
+
+body.dark-theme .hero button,
+body.dark-mode .hero button {
+    background: #ffffff;
+    color: #176b45;
+}
+
+
+/* ===================== 28. RESPONSIVE DESIGN ===================== */
+
+@media (max-width: 900px) {
+    .header-container {
+        justify-content: center;
     }
 
-    .vocabulary-summary {
-        grid-template-columns: repeat(3, 1fr);
+    .main-navigation {
+        width: 100%;
+    }
+
+    .header-actions {
+        justify-content: center;
+    }
+
+    .dashboard,
+    .stats-grid,
+    .progress-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+
+    main {
+        width: 92%;
+        margin-top: 20px;
+    }
+
+    .header-container {
+        width: 94%;
         gap: 10px;
     }
 
-    .vocabulary-stat {
-        padding: 17px 8px;
+    .main-navigation {
+        gap: 4px;
     }
 
-    .vocabulary-stat strong {
-        font-size: 24px;
+    .main-navigation a,
+    .main-navigation button {
+        font-size: 0.8rem;
+        padding: 7px 9px;
     }
 
-    .vocabulary-stat span {
-        font-size: 11px;
+    .hero {
+        border-radius: 15px;
+        padding: 28px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .dashboard,
+    .stats-grid,
+    .progress-grid,
+    .level-grid,
+    .levels-grid,
+    .course-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card,
+    .dashboard-card,
+    .progress-card {
+        padding: 15px;
+    }
+
+    .stat-card strong,
+    .dashboard-card strong,
+    .progress-card strong {
+        font-size: 1.5rem;
     }
 
     .vocabulary-grid {
         grid-template-columns: 1fr;
     }
 
-    .vocabulary-level-buttons {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
+    .vocabulary-pagination {
+        flex-wrap: wrap;
     }
 
-    .vocabulary-level {
-        padding: 11px 8px;
-    }
-
-}
-
-
-@media (max-width: 480px) {
-
-    .vocabulary-search {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .vocabulary-search input,
-    .vocabulary-search button {
-        width: 100%;
-    }
-
-    .vocabulary-summary {
-        gap: 7px;
-    }
-
-    .vocabulary-stat strong {
-        font-size: 21px;
-    }
-
-    .vocabulary-translation {
-        grid-template-columns: 1fr;
-    }
-
-    .vocabulary-card {
+    .card,
+    .content-card,
+    .exercise-card,
+    .writing-container,
+    .quiz-container,
+    .reading-container,
+    .daily-container,
+    .progress-container,
+    .settings-container {
         padding: 17px;
     }
 
-    .vocabulary-card-header h3 {
-        font-size: 20px;
+    button,
+    .button {
+        padding: 9px 13px;
     }
 
-    .vocabulary-pagination {
-        gap: 12px;
-    }
-
-    .vocabulary-pagination button {
-        padding: 10px 12px;
-        font-size: 12px;
-    }
-
-}
-
-/* ============================================================
-   LISTENING PRACTICE
-============================================================ */
-
-.listening-section {
-    padding: 50px 20px;
-}
-
-.listening-dashboard {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 600px;
-    margin: 30px auto;
-}
-
-.listening-stat {
-    padding: 22px;
-    text-align: center;
-    background: var(--card-bg, #ffffff);
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-}
-
-.listening-stat h3 {
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-.listening-controls {
-    max-width: 400px;
-    margin: 25px auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.listening-controls select {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-}
-
-.listening-player,
-.listening-quiz,
-.listening-translations {
-    max-width: 700px;
-    margin: 25px auto;
-    padding: 25px;
-    border-radius: 14px;
-    background: var(--card-bg, #ffffff);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-}
-
-.listening-player {
-    text-align: center;
-}
-
-.listening-icon {
-    font-size: 42px;
-    margin-bottom: 12px;
-}
-
-.listening-player h3,
-.listening-quiz h3 {
-    margin-bottom: 15px;
-}
-
-#listeningSentence {
-    min-height: 30px;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-.listening-player button,
-.listening-quiz button,
-.listening-navigation button {
-    padding: 12px 22px;
-    border: none;
-    border-radius: 8px;
-    background: #176b45;
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.listening-player button:hover,
-.listening-quiz button:hover,
-.listening-navigation button:hover {
-    opacity: 0.88;
-}
-
-.listening-translations {
-    line-height: 1.8;
-}
-
-.listening-translations p:empty {
-    display: none;
-}
-
-.listening-option {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.listening-option:hover {
-    background: rgba(23, 107, 69, 0.07);
-}
-
-.listening-option input {
-    cursor: pointer;
-}
-
-#listeningCheck {
-    margin-top: 15px;
-}
-
-.listening-feedback {
-    margin-top: 18px;
-    font-weight: 600;
-    line-height: 1.6;
-}
-
-.listening-navigation {
-    text-align: center;
-    margin: 25px auto;
-}
-
-.listening-navigation button:disabled,
-.listening-player button:disabled,
-.listening-quiz button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
-
-@media (max-width: 600px) {
-    .listening-section {
-        padding: 35px 12px;
-    }
-
-    .listening-dashboard {
-        gap: 10px;
-    }
-
-    .listening-stat,
-    .listening-player,
-    .listening-quiz,
-    .listening-translations {
-        padding: 18px;
+    .section {
+        margin-bottom: 32px;
     }
 }
 
-/* ============================================================
-   PRONUNCIATION PRACTICE
-============================================================ */
 
-.pronunciation-section {
-    padding: 50px 20px;
-}
-
-.pronunciation-dashboard {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 600px;
-    margin: 30px auto;
-}
-
-.pronunciation-stat {
-    padding: 22px;
-    text-align: center;
-    background: var(--card-bg, #ffffff);
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-}
-
-.pronunciation-stat h3 {
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-.pronunciation-controls {
-    max-width: 400px;
-    margin: 25px auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.pronunciation-controls select {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-}
-
-.pronunciation-card {
-    max-width: 700px;
-    margin: 25px auto;
-    padding: 30px;
-    text-align: center;
-    border-radius: 14px;
-    background: var(--card-bg, #ffffff);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-}
-
-.pronunciation-icon {
-    font-size: 48px;
-    margin-bottom: 15px;
-}
-
-#pronunciationSentence {
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.7;
-    margin: 22px 0;
-}
-
-.pronunciation-translations {
-    line-height: 1.8;
-    margin: 20px 0;
-}
-
-.pronunciation-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 25px 0;
-}
-
-.pronunciation-actions button,
-.pronunciation-navigation button {
-    padding: 12px 22px;
-    border: none;
-    border-radius: 8px;
-    background: #176b45;
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.pronunciation-actions button:hover,
-.pronunciation-navigation button:hover {
-    opacity: 0.88;
-}
-
-.pronunciation-results {
-    padding: 20px;
-    margin-top: 25px;
-    border-radius: 10px;
-    background: rgba(23, 107, 69, 0.07);
-    line-height: 1.7;
-}
-
-#pronunciationTranscript {
-    margin: 12px 0;
-}
-
-#pronunciationFeedback {
-    font-weight: 600;
-}
-
-.pronunciation-navigation {
-    text-align: center;
-    margin: 25px auto;
-}
-
-.pronunciation-actions button:disabled,
-.pronunciation-navigation button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
-
-@media (max-width: 600px) {
-    .pronunciation-section {
-        padding: 35px 12px;
-    }
-
-    .pronunciation-card {
-        padding: 20px;
-    }
-
-    .pronunciation-actions {
-        flex-direction: column;
-    }
-
-    .pronunciation-actions button {
-        width: 100%;
-    }
-}
-
-/* ============================================================
-   GRAMMAR LEARNING CENTRE
-============================================================ */
-
-.grammar-section {
-    padding: 50px 20px;
-}
-
-.grammar-dashboard {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 600px;
-    margin: 30px auto;
-}
-
-.grammar-stat {
-    padding: 22px;
-    text-align: center;
-    background: var(--card-bg, #ffffff);
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-}
-
-.grammar-stat h3 {
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-.grammar-controls {
-    max-width: 400px;
-    margin: 25px auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.grammar-controls select {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-}
-
-.grammar-lesson-card {
-    max-width: 750px;
-    margin: 25px auto;
-    padding: 28px;
-    border-radius: 14px;
-    background: var(--card-bg, #ffffff);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-}
-
-.grammar-lesson-heading {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 25px;
-}
-
-.grammar-icon {
-    font-size: 35px;
-}
-
-.grammar-lesson-heading h3 {
-    font-size: 23px;
-}
-
-.grammar-explanation,
-.grammar-translations,
-.grammar-example {
-    padding: 18px;
-    margin: 18px 0;
-    border-radius: 10px;
-    background: rgba(23, 107, 69, 0.06);
-    line-height: 1.8;
-}
-
-.grammar-explanation h4,
-.grammar-example h4 {
-    margin-bottom: 10px;
-}
-
-.grammar-translations p {
-    margin: 8px 0;
-}
-
-.grammar-quiz {
-    margin-top: 30px;
-}
-
-.grammar-quiz h3 {
-    margin-bottom: 12px;
-}
-
-.grammar-quiz > p {
-    line-height: 1.7;
-    margin-bottom: 15px;
-}
-
-.grammar-option {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.grammar-option:hover {
-    background: rgba(23, 107, 69, 0.07);
-}
-
-.grammar-option input {
-    cursor: pointer;
-}
-
-.grammar-quiz button,
-.grammar-navigation button {
-    padding: 12px 22px;
-    border: none;
-    border-radius: 8px;
-    background: #176b45;
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.grammar-quiz button {
-    margin-top: 15px;
-}
-
-.grammar-quiz button:hover,
-.grammar-navigation button:hover {
-    opacity: 0.88;
-}
-
-.grammar-feedback {
-    margin-top: 18px;
-    line-height: 1.7;
-    font-weight: 600;
-}
-
-.grammar-navigation {
-    text-align: center;
-    margin: 25px auto;
-}
-
-.grammar-quiz button:disabled,
-.grammar-navigation button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
-
-@media (max-width: 600px) {
-    .grammar-section {
-        padding: 35px 12px;
-    }
-
-    .grammar-lesson-card {
-        padding: 18px;
-    }
-
-    .grammar-lesson-heading h3 {
-        font-size: 19px;
-    }
-}
-/* ============================================================
-   REAL-LIFE CONVERSATIONS
-   BIDYUTSCREATIONS
-============================================================ */
-
-.conversation-section {
-    padding: 70px 7%;
-    background: var(--section-bg, #f5f8fc);
-}
-
-.conversation-section .section-heading {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.conversation-section .section-tag {
-    color: #176b45;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.conversation-section .section-heading h2 {
-    margin: 12px 0;
-    font-size: 32px;
-}
-
-.conversation-section .section-heading p {
-    max-width: 650px;
-    margin: auto;
-    line-height: 1.7;
-}
-
-.conversation-controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 850px;
-    margin: 0 auto 25px;
-}
-
-.conversation-control {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.conversation-control label {
-    font-weight: 600;
-}
-
-.conversation-control select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccd5df;
-    border-radius: 8px;
-    background: white;
-    font-size: 15px;
-}
-
-.conversation-card,
-.conversation-quiz {
-    max-width: 850px;
-    margin: 20px auto;
-    padding: 25px;
-    border-radius: 14px;
-    background: white;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-}
-
-.conversation-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.conversation-label {
-    color: #176b45;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.conversation-counter {
-    font-weight: 600;
-    color: #176b45;
-}
-
-#conversationTitle {
-    font-size: 23px;
-    margin-bottom: 20px;
-}
-
-.conversation-dialogue {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.dialogue-line {
-    padding: 15px;
-    border-radius: 10px;
-    background: #f3f7f5;
-    border-left: 4px solid #176b45;
-}
-
-.dialogue-speaker {
-    display: block;
-    font-weight: 700;
-    color: #176b45;
-    margin-bottom: 7px;
-}
-
-.dialogue-english {
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-.dialogue-assamese,
-.dialogue-hindi {
-    margin-top: 7px;
-    line-height: 1.6;
-    color: #555;
-}
-
-.dialogue-listen {
-    margin-top: 10px;
-    padding: 7px 12px;
-    border: none;
-    border-radius: 6px;
-    background: #176b45;
-    color: white;
-    cursor: pointer;
-}
-
-.conversation-quiz h3 {
-    margin-bottom: 12px;
-}
-
-#conversationQuestion {
-    line-height: 1.7;
-    margin-bottom: 15px;
-}
-
-.conversation-options {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.conversation-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    border: 1px solid #d8e0e8;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.conversation-option:hover {
-    background: #f3f7f5;
-}
-
-.conversation-option input {
-    accent-color: #176b45;
-}
-
-.conversation-feedback {
-    margin-top: 15px;
-    font-weight: 600;
-    line-height: 1.6;
-}
-
-.conversation-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.conversation-actions button {
-    padding: 11px 20px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.conversation-actions .primary-button {
-    background: #176b45;
-    color: white;
-}
-
-.conversation-actions .secondary-button {
-    background: #e7edf2;
-    color: #222;
-}
-
-.conversation-actions button:hover {
-    opacity: 0.88;
-}
-
-@media (max-width: 600px) {
-
-    .conversation-section {
-        padding: 45px 5%;
-    }
-
-    .conversation-controls {
+@media (max-width: 380px) {
+    .dashboard,
+    .stats-grid,
+    .progress-grid,
+    .level-grid,
+    .levels-grid,
+    .course-grid {
         grid-template-columns: 1fr;
     }
 
-    .conversation-card,
-    .conversation-quiz {
-        padding: 18px;
+    .hero h1 {
+        font-size: 1.7rem;
     }
 
-    .conversation-section .section-heading h2 {
-        font-size: 26px;
-    }
-
-    #conversationTitle {
-        font-size: 20px;
-    }
-
-    .conversation-actions {
-        flex-direction: column;
-    }
-
-    .conversation-actions button {
+    .header-actions {
         width: 100%;
+    }
+}
+
+
+/* ===================== 29. ACCESSIBILITY ===================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
