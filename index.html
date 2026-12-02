@@ -815,7 +815,86 @@
             </div>
 
         </section>
+<!-- REAL-LIFE CONVERSATIONS -->
+<section class="conversation-section" id="conversations">
 
+    <div class="section-heading">
+        <span class="section-tag">SPEAK WITH CONFIDENCE</span>
+        <h2>Real-Life Conversations</h2>
+        <p>
+            Learn practical English through everyday conversations,
+            with Assamese and Hindi translations.
+        </p>
+    </div>
+
+    <div class="conversation-controls">
+
+        <div class="conversation-control">
+            <label for="conversationLevel">Learning Level</label>
+            <select id="conversationLevel">
+                <option value="ALL">All Levels</option>
+                <option value="A1">A1 - Beginner</option>
+                <option value="A2">A2 - Elementary</option>
+                <option value="B1">B1 - Intermediate</option>
+                <option value="B2">B2 - Upper Intermediate</option>
+                <option value="C1">C1 - Advanced</option>
+            </select>
+        </div>
+
+        <div class="conversation-control">
+            <label for="conversationCategory">Conversation Category</label>
+            <select id="conversationCategory">
+                <option value="ALL">All Categories</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="conversation-card">
+
+        <div class="conversation-top">
+            <span class="conversation-label">CONVERSATION</span>
+            <span class="conversation-counter">
+                <span id="conversationCurrent">1</span> /
+                <span id="conversationTotal">10</span>
+            </span>
+        </div>
+
+        <h3 id="conversationTitle">Loading conversation...</h3>
+
+        <div id="conversationDialogue" class="conversation-dialogue">
+        </div>
+
+    </div>
+
+    <div class="conversation-quiz">
+
+        <h3>Check Your Understanding</h3>
+
+        <p id="conversationQuestion">
+            Answer the question about the conversation.
+        </p>
+
+        <div id="conversationOptions" class="conversation-options">
+        </div>
+
+        <div id="conversationFeedback" class="conversation-feedback"
+             aria-live="polite">
+        </div>
+
+        <div class="conversation-actions">
+            <button id="conversationCheck" class="primary-button">
+                Check Answer
+            </button>
+
+            <button id="conversationNext" class="secondary-button">
+                Next Conversation
+            </button>
+        </div>
+
+    </div>
+
+</section>
 
         <!-- ===================== DAILY LEARNING ===================== -->
 
