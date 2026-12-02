@@ -1,12 +1,17 @@
 
 /* ============================================================
    ENGLISH LEARNING COMPANION
-   VOCABULARY DATABASE
+   COMPLETE VOCABULARY DATABASE
    BIDYUTSCREATIONS
    Create • Inspire • Grow
 
-   English | Assamese | Hindi
-   A1 | A2 | B1 | B2 | C1
+   Languages: English | Assamese | Hindi
+   Levels: A1 | A2 | B1 | B2 | C1
+============================================================ */
+
+
+/* ============================================================
+   1. VOCABULARY DATABASE
 ============================================================ */
 
 const vocabularyDatabase = [
@@ -32,7 +37,7 @@ const vocabularyDatabase = [
     {
         id: 2,
         level: "A1",
-        category: "Daily Life",
+        category: "Personality",
         word: "Brave",
         pronunciation: "BRAYV",
         assamese: "সাহসী",
@@ -46,7 +51,7 @@ const vocabularyDatabase = [
     {
         id: 3,
         level: "A1",
-        category: "Daily Life",
+        category: "Feelings",
         word: "Happy",
         pronunciation: "HAP-ee",
         assamese: "সুখী",
@@ -60,7 +65,7 @@ const vocabularyDatabase = [
     {
         id: 4,
         level: "A1",
-        category: "Daily Life",
+        category: "Personality",
         word: "Honest",
         pronunciation: "ON-ist",
         assamese: "সৎ",
@@ -298,7 +303,8 @@ const vocabularyDatabase = [
         example: "I usually wake up early.",
         exampleAssamese: "মই সাধাৰণতে সোনকালে সাৰ পাওঁ।",
         exampleHindi: "मैं आमतौर पर जल्दी उठता हूँ।"
-    }
+    },
+
 
     /* ========================================================
        B1 - INTERMEDIATE
@@ -444,6 +450,7 @@ const vocabularyDatabase = [
         exampleHindi: "समय पैसे से भी अधिक मूल्यवान है।"
     },
 
+
     /* ========================================================
        B2 - UPPER-INTERMEDIATE
     ======================================================== */
@@ -587,6 +594,7 @@ const vocabularyDatabase = [
         exampleAssamese: "তাই এগৰাকী বহুমুখী প্ৰতিভাসম্পন্ন পেছাদাৰী ব্যক্তি।",
         exampleHindi: "वह एक बहुमुखी पेशेवर हैं।"
     },
+
 
     /* ========================================================
        C1 - ADVANCED
@@ -735,9 +743,15 @@ const vocabularyDatabase = [
 ];
 
 
-/* ===================== VOCABULARY FUNCTIONS ===================== */
+/* ============================================================
+   2. GET VOCABULARY BY LEVEL
+============================================================ */
 
 function getVocabularyByLevel(level) {
+
+    if (level === "ALL") {
+        return [...vocabularyDatabase];
+    }
 
     return vocabularyDatabase.filter(
         item => item.level === level
@@ -746,28 +760,45 @@ function getVocabularyByLevel(level) {
 }
 
 
+/* ============================================================
+   3. SEARCH VOCABULARY
+============================================================ */
+
 function searchVocabulary(searchText) {
 
-    const query = searchText.trim().toLowerCase();
+    const query = String(searchText || "").trim().toLowerCase();
 
     if (!query) {
-        return vocabularyDatabase;
+        return [...vocabularyDatabase];
     }
 
     return vocabularyDatabase.filter(item => {
 
-        return (
-            item.word.toLowerCase().includes(query) ||
-            item.assamese.includes(query) ||
-            item.hindi.includes(query) ||
-            item.meaning.toLowerCase().includes(query) ||
-            item.category.toLowerCase().includes(query)
-        );
+        const searchableContent = [
+
+            item.word,
+            item.level,
+            item.category,
+            item.pronunciation,
+            item.assamese,
+            item.hindi,
+            item.meaning,
+            item.example,
+            item.exampleAssamese,
+            item.exampleHindi
+
+        ].join(" ").toLowerCase();
+
+        return searchableContent.includes(query);
 
     });
 
 }
 
+
+/* ============================================================
+   4. GET WORD BY ID
+============================================================ */
 
 function getVocabularyById(id) {
 
@@ -776,3 +807,72 @@ function getVocabularyById(id) {
     );
 
 }
+
+
+/* ============================================================
+   5. GET ALL VOCABULARY CATEGORIES
+============================================================ */
+
+function getVocabularyCategories() {
+
+    return [
+        ...new Set(
+            vocabularyDatabase.map(item => item.category)
+        )
+    ].sort();
+
+}
+
+
+/* ============================================================
+   6. GET VOCABULARY STATISTICS
+============================================================ */
+
+function getVocabularyStatistics() {
+
+    const levels = ["A1", "A2", "B1", "B2", "C1"];
+
+    const statistics = {
+        total: vocabularyDatabase.length,
+        levels: {}
+    };
+
+    levels.forEach(level => {
+
+        statistics.levels[level] =
+            vocabularyDatabase.filter(
+                item => item.level === level
+            ).length;
+
+    });
+
+    return statistics;
+
+}
+
+
+/* ============================================================
+   7. GET RANDOM VOCABULARY WORD
+============================================================ */
+
+function getRandomVocabulary(level = "ALL") {
+
+    const words = getVocabularyByLevel(level);
+
+    if (words.length === 0) {
+        return null;
+    }
+
+    const randomIndex = Math.floor(
+        Math.random() * words.length
+    );
+
+    return words[randomIndex];
+
+}
+
+
+/* ============================================================
+   END OF VOCABULARY DATABASE
+   BIDYUTSCREATIONS
+============================================================ */
