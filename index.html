@@ -10,7 +10,7 @@
     <title>English Learning Companion | BIDYUTSCREATIONS</title>
 
     <meta name="description"
-        content="Learn English from beginner to advanced with vocabulary, grammar, conversations, listening, pronunciation and writing practice with Assamese and Hindi explanations.">
+        content="A multilingual English learning platform featuring vocabulary, grammar, flashcards, listening, pronunciation and interactive exercises with Assamese and Hindi explanations.">
 
     <meta name="author" content="Bidyut Kalita">
 
@@ -19,55 +19,42 @@
 
 <body>
 
-    <!-- ================= HEADER ================= -->
+    <!-- ===================== HEADER ===================== -->
 
     <header class="main-header">
 
         <div class="brand">
-
-            <div class="brand-icon">E</div>
-
-            <div>
-                <h1>English Learning Companion</h1>
-                <p>BIDYUTSCREATIONS</p>
-            </div>
-
+            <a href="#home">
+                <h1>BIDYUTSCREATIONS</h1>
+                <p>Create • Inspire • Grow</p>
+            </a>
         </div>
 
+        <nav class="main-navigation nav-links">
 
-        <nav class="main-navigation">
-
-            <a href="#home" class="active">Home</a>
-
+            <a href="#home">Home</a>
+            <a href="#levels">Levels</a>
             <a href="#courses">Courses</a>
-
             <a href="#vocabulary">Vocabulary</a>
-
-            <a href="#practice">Practice</a>
-
-            <a href="#progress">My Progress</a>
+            <a href="#flashcards">Flashcards</a>
+            <a href="#listening">Listening</a>
+            <a href="#pronunciation">Pronunciation</a>
+            <a href="#grammar">Grammar</a>
+            <a href="#practice">Daily Learning</a>
+            <a href="#progress">Progress</a>
 
         </nav>
 
-
         <div class="header-controls">
 
-            <select id="supportLanguage"
-                aria-label="Explanation language">
-
+            <select id="supportLanguage" aria-label="Choose support language">
                 <option value="as">অসমীয়া</option>
                 <option value="en">English</option>
                 <option value="hi">हिन्दी</option>
-
             </select>
 
-
-            <button id="themeToggle"
-                class="theme-toggle"
-                aria-label="Toggle dark mode">
-
+            <button id="themeToggle" type="button" aria-label="Toggle theme">
                 🌙
-
             </button>
 
         </div>
@@ -75,70 +62,38 @@
     </header>
 
 
-    <!-- ================= MAIN CONTENT ================= -->
-
     <main>
 
+        <!-- ===================== HOME / HERO ===================== -->
 
-        <!-- ================= HERO SECTION ================= -->
-
-        <section class="hero-section" id="home">
+        <section id="home" class="hero-section">
 
             <div class="hero-content">
 
-                <span class="welcome-label">
-                    YOUR ENGLISH LEARNING JOURNEY STARTS HERE
-                </span>
+                <p class="hero-label">WELCOME TO YOUR LEARNING JOURNEY</p>
 
-
-                <h2>
-                    Learn English.<br>
-                    Speak with Confidence.
-                </h2>
-
+                <h2>English Learning Companion</h2>
 
                 <p>
-                    Improve your English through vocabulary,
-                    grammar, real-life conversations and
-                    interactive practice with Assamese explanations.
+                    Build your English skills step by step through vocabulary,
+                    grammar, conversations, listening, pronunciation and
+                    interactive practice.
                 </p>
 
+                <p>
+                    Learn in English with explanations in Assamese and Hindi.
+                </p>
 
-                <div class="hero-buttons">
+                <div class="hero-actions">
 
-                    <a href="#courses" class="primary-button">
+                    <a href="#levels" class="primary-button">
                         Start Learning
                     </a>
 
-                    <a href="#practice" class="secondary-button">
-                        Practise Now
+                    <a href="#courses" class="secondary-button">
+                        Explore Courses
                     </a>
 
-                </div>
-
-            </div>
-
-
-            <div class="hero-illustration">
-
-                <div class="learning-card">
-
-                    <span class="learning-icon">📚</span>
-
-                    <h3>Learn Every Day</h3>
-
-                    <p>One step closer to fluency.</p>
-
-                </div>
-
-
-                <div class="floating-word word-one">
-                    Hello!
-                </div>
-
-
-                <div class="floating-word word-two">
-                    Learn • Practise • Improve
                 </div>
 
             </div>
@@ -146,53 +101,35 @@
         </section>
 
 
-        <!-- ================= DASHBOARD STATISTICS ================= -->
+        <!-- ===================== LEARNING DASHBOARD ===================== -->
 
-        <section class="stats-section" id="progress">
+        <section id="progress" class="dashboard-section">
 
-            <div class="stat-card">
+            <div class="section-heading">
+                <h2>Your Learning Dashboard</h2>
+                <p>Keep track of your learning activities.</p>
+            </div>
 
-                <span>📖</span>
+            <div class="dashboard-grid">
 
-                <div>
+                <div class="dashboard-card">
                     <h3 id="completedLessons">0</h3>
-                    <p>Lessons Completed</p>
+                    <p>Completed Lessons</p>
                 </div>
 
-            </div>
-
-
-            <div class="stat-card">
-
-                <span>📝</span>
-
-                <div>
+                <div class="dashboard-card">
                     <h3 id="completedQuizzes">0</h3>
-                    <p>Quizzes Completed</p>
+                    <p>Completed Quizzes</p>
                 </div>
 
-            </div>
-
-
-            <div class="stat-card">
-
-                <span>🔥</span>
-
-                <div>
+                <div class="dashboard-card">
                     <h3 id="learningStreak">0</h3>
                     <p>Learning Streak</p>
                 </div>
 
-            </div>
-
-
-            <div class="stat-card">
-
-                <span>⭐</span>
-
-                <div>
+                <div class="dashboard-card">
                     <h3 id="totalPoints">0</h3>
-                    <p>Learning Points</p>
+                    <p>Total Points</p>
                 </div>
 
             </div>
@@ -200,802 +137,727 @@
         </section>
 
 
-        <!-- ================= LEARNING LEVELS ================= -->
+        <!-- ===================== LEARNING LEVELS ===================== -->
 
-        <section class="content-section" id="levels">
+        <section id="levels" class="levels-section">
 
             <div class="section-heading">
-
-                <div>
-
-                    <span class="section-label">
-                        YOUR LEARNING PATH
-                    </span>
-
-                    <h2>Choose Your English Level</h2>
-
-                    <p>
-                        Learn at your own pace, from basic to advanced.
-                    </p>
-
-                </div>
-
+                <h2>Choose Your Learning Level</h2>
+                <p>Start at your current level and gradually improve.</p>
             </div>
 
+            <div class="levels-grid">
 
-            <div class="level-grid">
-
-                <button class="level-card active"
-                    data-level="A1">
-
-                    <span class="level-number">A1</span>
-
+                <div class="level-card" data-level="A1">
+                    <span class="level-label">A1</span>
                     <h3>Beginner</h3>
+                    <p>Learn basic words, expressions and simple sentences.</p>
+                </div>
 
-                    <p>Basic words and simple sentences.</p>
-
-                </button>
-
-
-                <button class="level-card"
-                    data-level="A2">
-
-                    <span class="level-number">A2</span>
-
+                <div class="level-card" data-level="A2">
+                    <span class="level-label">A2</span>
                     <h3>Elementary</h3>
+                    <p>Develop everyday English communication skills.</p>
+                </div>
 
-                    <p>Everyday communication.</p>
-
-                </button>
-
-
-                <button class="level-card"
-                    data-level="B1">
-
-                    <span class="level-number">B1</span>
-
+                <div class="level-card" data-level="B1">
+                    <span class="level-label">B1</span>
                     <h3>Intermediate</h3>
+                    <p>Improve fluency and communicate with confidence.</p>
+                </div>
 
-                    <p>Grammar and conversations.</p>
-
-                </button>
-
-
-                <button class="level-card"
-                    data-level="B2">
-
-                    <span class="level-number">B2</span>
-
+                <div class="level-card" data-level="B2">
+                    <span class="level-label">B2</span>
                     <h3>Upper Intermediate</h3>
+                    <p>Build advanced communication and comprehension skills.</p>
+                </div>
 
-                    <p>Fluency and complex sentences.</p>
-
-                </button>
-
-
-                <button class="level-card"
-                    data-level="C1">
-
-                    <span class="level-number">C1</span>
-
+                <div class="level-card" data-level="C1">
+                    <span class="level-label">C1</span>
                     <h3>Advanced</h3>
-
-                    <p>Professional and academic English.</p>
-
-                </button>
+                    <p>Develop sophisticated English language skills.</p>
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- ================= LEARNING MODULES ================= -->
+        <!-- ===================== COURSES ===================== -->
 
-        <section class="content-section" id="courses">
+        <section id="courses" class="courses-section">
 
             <div class="section-heading">
-
-                <div>
-
-                    <span class="section-label">
-                        EXPLORE AND LEARN
-                    </span>
-
-                    <h2>Learning Modules</h2>
-
-                    <p>
-                        Choose a subject and start improving your English.
-                    </p>
-
-                </div>
-
+                <h2>Explore Learning Modules</h2>
+                <p>Choose a subject and start practising.</p>
             </div>
 
-
-            <div class="course-grid">
-
-
-                <!-- VOCABULARY -->
+            <div class="courses-grid">
 
                 <article class="course-card">
 
-                    <div class="course-icon vocabulary-icon">
-                        🔤
-                    </div>
+                    <div class="course-icon">🔤</div>
 
                     <h3>Vocabulary Builder</h3>
 
                     <p>
-                        Learn new words, meanings, synonyms and examples.
+                        Learn useful English words with Assamese and Hindi
+                        meanings, examples and pronunciation.
                     </p>
 
-                    <a href="#vocabulary" class="course-link">
-                        Explore Vocabulary →
-                    </a>
+                    <a href="#vocabulary">Explore Vocabulary →</a>
 
                 </article>
 
 
-                <!-- GRAMMAR -->
-
                 <article class="course-card">
 
-                    <div class="course-icon grammar-icon">
-                        📘
-                    </div>
+                    <div class="course-icon">📚</div>
 
-                    <h3>Grammar Academy</h3>
+                    <h3>Grammar Learning</h3>
 
                     <p>
-                        Understand tenses, articles, prepositions
-                        and sentence structures.
+                        Understand English grammar rules through explanations,
+                        examples and interactive questions.
                     </p>
 
-                    <a href="#practice" class="course-link">
-                        Explore Grammar →
-                    </a>
+                    <a href="#grammar">Explore Grammar →</a>
 
                 </article>
 
 
-                <!-- CONVERSATIONS -->
-
                 <article class="course-card">
 
-                    <div class="course-icon conversation-icon">
-                        💬
-                    </div>
+                    <div class="course-icon">💬</div>
 
-                    <h3>Daily Conversations</h3>
+                    <h3>Real-Life Conversations</h3>
 
                     <p>
-                        Practise useful English dialogues
-                        for everyday situations.
+                        Learn useful expressions and everyday English
+                        conversations.
                     </p>
 
-                    <a href="#practice" class="course-link">
-                        Explore Conversations →
-                    </a>
+                    <a href="#practice">Explore Conversations →</a>
 
                 </article>
 
 
-                <!-- LISTENING -->
-
                 <article class="course-card">
 
-                    <div class="course-icon listening-icon">
-                        🎧
-                    </div>
+                    <div class="course-icon">🎧</div>
 
                     <h3>Listening Practice</h3>
 
                     <p>
-                        Improve listening skills through
-                        audio lessons and exercises.
+                        Listen to English sentences and improve your
+                        comprehension skills.
                     </p>
 
-                    <a href="#practice" class="course-link">
-                        Start Listening →
-                    </a>
+                    <a href="#listening">Start Listening →</a>
 
                 </article>
 
 
-                <!-- PRONUNCIATION -->
-
                 <article class="course-card">
 
-                    <div class="course-icon speaking-icon">
-                        🎙️
-                    </div>
+                    <div class="course-icon">🎙️</div>
 
                     <h3>Pronunciation Practice</h3>
 
                     <p>
-                        Practise speaking and improve
-                        word pronunciation.
+                        Listen to examples, speak sentences and practise
+                        your spoken English.
                     </p>
 
-                    <a href="#practice" class="course-link">
-                        Start Speaking →
-                    </a>
+                    <a href="#pronunciation">Practise Speaking →</a>
 
                 </article>
 
 
-                <!-- WRITING -->
-
                 <article class="course-card">
 
-                    <div class="course-icon writing-icon">
-                        ✍️
-                    </div>
+                    <div class="course-icon">✍️</div>
 
                     <h3>Writing Practice</h3>
 
                     <p>
-                        Improve sentence formation,
-                        paragraphs and professional writing.
+                        Improve your English writing through useful exercises
+                        and activities.
                     </p>
 
-                    <a href="#practice" class="course-link">
-                        Start Writing →
-                    </a>
+                    <a href="#practice">Explore Writing →</a>
 
                 </article>
 
-
-                <!-- QUIZZES -->
 
                 <article class="course-card">
 
-                    <div class="course-icon quiz-icon">
-                        🧠
-                    </div>
+                    <div class="course-icon">📝</div>
 
-                    <h3>Tests & Quizzes</h3>
+                    <h3>Tests and Quizzes</h3>
 
                     <p>
-                        Test your knowledge through
-                        interactive exercises.
+                        Test your knowledge and strengthen your understanding
+                        through interactive questions.
                     </p>
 
-                    <a href="#practice" class="course-link">
-                        Take a Quiz →
-                    </a>
+                    <a href="#practice">Take Practice →</a>
 
                 </article>
-
 
             </div>
 
         </section>
 
 
-        <!-- ================= VOCABULARY BUILDER ================= -->
+        <!-- ===================== VOCABULARY BUILDER ===================== -->
 
-        <section class="vocabulary-section" id="vocabulary">
-
-
-            <!-- SECTION INTRODUCTION -->
+        <section id="vocabulary" class="vocabulary-section">
 
             <div class="section-heading">
+                <h2>English Vocabulary Builder</h2>
+                <p>
+                    Build your vocabulary with English words, Assamese
+                    meanings and Hindi translations.
+                </p>
+            </div>
 
-                <div>
+            <div class="vocabulary-dashboard">
 
-                    <span class="section-label">
-                        BUILD YOUR WORD POWER
-                    </span>
+                <div class="vocabulary-stat">
+                    <h3 id="totalVocabularyWords">0</h3>
+                    <p>Total Words</p>
+                </div>
 
-                    <h2>Vocabulary Builder</h2>
+                <div class="vocabulary-stat">
+                    <h3 id="learnedVocabularyWords">0</h3>
+                    <p>Learned Words</p>
+                </div>
 
-                    <p>
-                        Discover new English words with Assamese
-                        and Hindi meanings, examples and pronunciation.
-                    </p>
-
+                <div class="vocabulary-stat">
+                    <h3 id="savedVocabularyWords">0</h3>
+                    <p>Saved Words</p>
                 </div>
 
             </div>
-
-
-            <!-- VOCABULARY STATISTICS -->
-
-            <div class="vocabulary-summary">
-
-
-                <div class="vocabulary-stat">
-
-                    <strong id="totalVocabularyWords">0</strong>
-
-                    <span>Total Words</span>
-
-                </div>
-
-
-                <div class="vocabulary-stat">
-
-                    <strong id="learnedVocabularyWords">0</strong>
-
-                    <span>Words Learned</span>
-
-                </div>
-
-
-                <div class="vocabulary-stat">
-
-                    <strong id="savedVocabularyWords">0</strong>
-
-                    <span>Saved Words</span>
-
-                </div>
-
-
-            </div>
-
-
-            <!-- LEARNING LEVEL FILTER -->
 
             <div class="vocabulary-levels">
 
-                <h3>Choose Your Learning Level</h3>
+                <button class="vocabulary-level"
+                    data-vocab-level="A1" type="button">A1</button>
 
+                <button class="vocabulary-level"
+                    data-vocab-level="A2" type="button">A2</button>
 
-                <div class="vocabulary-level-buttons">
+                <button class="vocabulary-level"
+                    data-vocab-level="B1" type="button">B1</button>
 
-                    <button type="button"
-                        class="vocabulary-level active"
-                        data-vocab-level="A1">
+                <button class="vocabulary-level"
+                    data-vocab-level="B2" type="button">B2</button>
 
-                        A1 Beginner
-
-                    </button>
-
-
-                    <button type="button"
-                        class="vocabulary-level"
-                        data-vocab-level="A2">
-
-                        A2 Elementary
-
-                    </button>
-
-
-                    <button type="button"
-                        class="vocabulary-level"
-                        data-vocab-level="B1">
-
-                        B1 Intermediate
-
-                    </button>
-
-
-                    <button type="button"
-                        class="vocabulary-level"
-                        data-vocab-level="B2">
-
-                        B2 Upper Intermediate
-
-                    </button>
-
-
-                    <button type="button"
-                        class="vocabulary-level"
-                        data-vocab-level="C1">
-
-                        C1 Advanced
-
-                    </button>
-
-                </div>
+                <button class="vocabulary-level"
+                    data-vocab-level="C1" type="button">C1</button>
 
             </div>
 
-
-            <!-- VOCABULARY SEARCH -->
-
-            <div class="vocabulary-search">
+            <div class="vocabulary-search-area">
 
                 <input
                     type="search"
                     id="vocabularySearch"
                     placeholder="Search English, Assamese or Hindi words..."
-                    autocomplete="off"
-                    aria-label="Search vocabulary"
-                >
+                    aria-label="Search vocabulary">
 
-
-                <button
-                    id="clearVocabularySearch"
-                    type="button">
-
+                <button id="clearVocabularySearch" type="button">
                     Clear
-
                 </button>
 
             </div>
-
-
-            <!-- VOCABULARY FILTERS -->
 
             <div class="vocabulary-filters">
 
-                <button type="button"
-                    class="vocabulary-filter active"
-                    data-vocab-filter="all">
-
+                <button class="vocabulary-filter"
+                    data-vocab-filter="all" type="button">
                     All Words
-
                 </button>
 
-
-                <button type="button"
-                    class="vocabulary-filter"
-                    data-vocab-filter="saved">
-
+                <button class="vocabulary-filter"
+                    data-vocab-filter="saved" type="button">
                     Saved Words
-
                 </button>
 
-
-                <button type="button"
-                    class="vocabulary-filter"
-                    data-vocab-filter="learned">
-
+                <button class="vocabulary-filter"
+                    data-vocab-filter="learned" type="button">
                     Learned Words
-
                 </button>
 
             </div>
 
+            <p id="vocabularyResultCount"></p>
 
-            <!-- VOCABULARY RESULTS -->
+            <div id="vocabularyGrid" class="vocabulary-grid"></div>
 
-            <div class="vocabulary-results-heading">
-
-                <h3>Explore Vocabulary</h3>
-
-                <span id="vocabularyResultCount">
-                    0 words
-                </span>
-
-            </div>
-
-
-            <!-- WORD CARDS GENERATED BY JAVASCRIPT -->
-
-            <div class="vocabulary-grid"
-                id="vocabularyGrid">
-
-                <!-- Vocabulary cards will appear here. -->
-
-            </div>
-
-
-            <!-- EMPTY SEARCH RESULT -->
-
-            <div id="vocabularyEmptyMessage"
-                class="vocabulary-empty"
-                hidden>
-
-                <h3>No Words Found</h3>
-
-                <p>
-                    Try another search term or choose a different filter.
-                </p>
-
-            </div>
-
-
-            <!-- PAGINATION -->
+            <p id="vocabularyEmptyMessage" hidden>
+                No vocabulary words found.
+            </p>
 
             <div class="vocabulary-pagination">
 
-                <button
-                    id="previousVocabularyPage"
-                    type="button">
-
+                <button id="previousVocabularyPage" type="button">
                     ← Previous
-
                 </button>
 
+                <span id="vocabularyPageNumber">Page 1</span>
 
-                <span id="vocabularyPageNumber">
-                    Page 1
-                </span>
-
-
-                <button
-                    id="nextVocabularyPage"
-                    type="button">
-
+                <button id="nextVocabularyPage" type="button">
                     Next →
-
                 </button>
 
             </div>
 
-
-        </section>
-
-        <!-- ================= END VOCABULARY BUILDER ================= -->
-
-
-        <!-- ================= DAILY LEARNING ================= -->
-
-<!-- LISTENING PRACTICE SECTION -->
-<section id="listening" class="listening-section">
-
-    <div class="section-heading">
-        <h2>English Listening Practice</h2>
-        <p>Listen carefully, understand the sentence, and test your comprehension.</p>
-    </div>
-
-    <div class="listening-dashboard">
-
-        <div class="listening-stat">
-            <h3 id="listeningCurrent">1</h3>
-            <p>Current Exercise</p>
-        </div>
-
-        <div class="listening-stat">
-            <h3 id="listeningTotal">0</h3>
-            <p>Total Exercises</p>
-        </div>
-
-    </div>
-
-    <div class="listening-controls">
-
-        <label for="listeningLevel">Choose Learning Level</label>
-
-        <select id="listeningLevel">
-            <option value="A1">A1 - Beginner</option>
-            <option value="A2">A2 - Elementary</option>
-            <option value="B1">B1 - Intermediate</option>
-            <option value="B2">B2 - Upper-Intermediate</option>
-            <option value="C1">C1 - Advanced</option>
-            <option value="ALL">All Levels</option>
-        </select>
-
-    </div>
-
-    <div class="listening-player">
-
-        <div class="listening-icon">🎧</div>
-
-        <h3>Listen to the Sentence</h3>
-
-        <p id="listeningSentence">
-            Listen carefully to the sentence.
-        </p>
-
-        <button id="listeningPlay" type="button">
-            ▶ Play Audio
-        </button>
-
-    </div>
-
-    <div class="listening-translations">
-
-        <p id="listeningAssamese"></p>
-
-        <p id="listeningHindi"></p>
-
-    </div>
-
-    <div class="listening-quiz">
-
-        <h3>Comprehension Question</h3>
-
-        <p id="listeningQuestion"></p>
-
-        <div id="listeningOptions"></div>
-
-        <button id="listeningCheck" type="button">
-            Check Answer
-        </button>
-
-        <p id="listeningFeedback" class="listening-feedback"></p>
-
-    </div>
-
-    <div class="listening-navigation">
-
-        <button id="listeningNext" type="button">
-            Next Exercise →
-        </button>
-
-    </div>
-
-</section>
-
-        <section class="daily-section" id="practice">
-
-            <div class="daily-content">
-
-                <span class="section-label">
-                    DAILY ENGLISH PRACTICE
-                </span>
-
-
-                <h2>
-                    Make English a Part of Your Everyday Life
-                </h2>
-
-
-                <p>
-                    Learn a new word, practise a sentence,
-                    improve your grammar and build confidence
-                    through consistent daily practice.
-                </p>
-
-
-                <a href="#courses" class="primary-button">
-                    Explore Lessons
-                </a>
-
-            </div>
-
-
-            <div class="daily-decoration">
-
-                <span>Learn</span>
-
-                <span>Practise</span>
-
-                <span>Grow</span>
-
-            </div>
-
         </section>
 
 
-<!-- PRONUNCIATION PRACTICE SECTION -->
-<section id="pronunciation" class="pronunciation-section">
+        <!-- ===================== FLASHCARDS ===================== -->
 
-    <div class="section-heading">
-        <h2>English Pronunciation Practice</h2>
-        <p>Listen, speak, and improve your English speaking confidence.</p>
-    </div>
-
-    <div class="pronunciation-dashboard">
-
-        <div class="pronunciation-stat">
-            <h3 id="pronunciationCurrent">1</h3>
-            <p>Current Exercise</p>
-        </div>
-
-        <div class="pronunciation-stat">
-            <h3 id="pronunciationTotal">10</h3>
-            <p>Total Exercises</p>
-        </div>
-
-    </div>
-
-    <div class="pronunciation-controls">
-
-        <label for="pronunciationLevel">Choose Learning Level</label>
-
-        <select id="pronunciationLevel">
-            <option value="A1">A1 - Beginner</option>
-            <option value="A2">A2 - Elementary</option>
-            <option value="B1">B1 - Intermediate</option>
-            <option value="B2">B2 - Upper-Intermediate</option>
-            <option value="C1">C1 - Advanced</option>
-            <option value="ALL">All Levels</option>
-        </select>
-
-    </div>
-
-    <div class="pronunciation-card">
-
-        <div class="pronunciation-icon">🎙️</div>
-
-        <h3>Practice This Sentence</h3>
-
-        <p id="pronunciationSentence">
-            Good morning. How are you?
-        </p>
-
-        <div class="pronunciation-translations">
-
-            <p id="pronunciationAssamese"></p>
-
-            <p id="pronunciationHindi"></p>
-
-        </div>
-
-        <div class="pronunciation-actions">
-
-            <button id="pronunciationListen" type="button">
-                ▶ Listen to Example
-            </button>
-
-            <button id="pronunciationSpeak" type="button">
-                🎤 Start Speaking
-            </button>
-
-        </div>
-
-        <div class="pronunciation-results">
-
-            <h4>Your Speech</h4>
-
-            <p id="pronunciationTranscript">
-                Your spoken sentence will appear here.
-            </p>
-
-            <p id="pronunciationFeedback">
-                Listen first, then try speaking the sentence.
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="pronunciation-navigation">
-
-        <button id="pronunciationNext" type="button">
-            Next Exercise →
-        </button>
-
-    </div>
-
-</section>
-
-        <!-- ================= LEARNING PROGRESS ================= -->
-
-        <section class="content-section" id="learning-progress">
+        <section id="flashcards" class="flashcard-section">
 
             <div class="section-heading">
+                <h2>Vocabulary Flashcards</h2>
+                <p>Learn English words through interactive flashcards.</p>
+            </div>
 
-                <div>
+            <div class="flashcard-dashboard">
 
-                    <span class="section-label">
-                        YOUR ACHIEVEMENTS
-                    </span>
+                <div class="flashcard-stat">
+                    <h3 id="flashcardCurrent">1</h3>
+                    <p>Current Card</p>
+                </div>
 
-                    <h2>Learning Progress</h2>
+                <div class="flashcard-stat">
+                    <h3 id="flashcardTotal">0</h3>
+                    <p>Total Cards</p>
+                </div>
 
-                    <p>
-                        Keep practising and track your improvement.
+                <div class="flashcard-stat">
+                    <h3 id="flashcardPractised">0</h3>
+                    <p>Cards Practised</p>
+                </div>
+
+            </div>
+
+            <div class="flashcard-controls">
+
+                <label for="flashcardLevel">Choose Learning Level</label>
+
+                <select id="flashcardLevel">
+                    <option value="A1">A1 - Beginner</option>
+                    <option value="A2">A2 - Elementary</option>
+                    <option value="B1">B1 - Intermediate</option>
+                    <option value="B2">B2 - Upper-Intermediate</option>
+                    <option value="C1">C1 - Advanced</option>
+                    <option value="ALL">All Levels</option>
+                </select>
+
+            </div>
+
+            <div class="flashcard-container">
+
+                <div class="flashcard" id="flashcard">
+
+                    <div class="flashcard-front">
+
+                        <span id="flashcardLevelLabel">A1</span>
+
+                        <h2 id="flashcardWord">Beautiful</h2>
+
+                        <p id="flashcardPronunciation"></p>
+
+                        <button id="flashcardReveal" type="button">
+                            Reveal Meaning
+                        </button>
+
+                    </div>
+
+                    <div class="flashcard-back" id="flashcardBack">
+
+                        <h3 id="flashcardMeaning">Meaning</h3>
+
+                        <p id="flashcardAssamese"></p>
+
+                        <p id="flashcardHindi"></p>
+
+                        <div class="flashcard-example">
+
+                            <strong>Example:</strong>
+
+                            <p id="flashcardExample"></p>
+
+                            <p id="flashcardExampleAssamese"></p>
+
+                            <p id="flashcardExampleHindi"></p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="flashcard-actions">
+
+                <button id="flashcardPrevious" type="button">
+                    Previous
+                </button>
+
+                <button id="flashcardNext" type="button">
+                    Next
+                </button>
+
+            </div>
+
+            <p id="flashcardMessage" class="flashcard-message">
+                Select a level and start learning!
+            </p>
+
+        </section>
+
+
+        <!-- ===================== LISTENING PRACTICE ===================== -->
+
+        <section id="listening" class="listening-section">
+
+            <div class="section-heading">
+                <h2>English Listening Practice</h2>
+                <p>
+                    Listen carefully, understand the sentence,
+                    and test your comprehension.
+                </p>
+            </div>
+
+            <div class="listening-dashboard">
+
+                <div class="listening-stat">
+                    <h3 id="listeningCurrent">1</h3>
+                    <p>Current Exercise</p>
+                </div>
+
+                <div class="listening-stat">
+                    <h3 id="listeningTotal">0</h3>
+                    <p>Total Exercises</p>
+                </div>
+
+            </div>
+
+            <div class="listening-controls">
+
+                <label for="listeningLevel">Choose Learning Level</label>
+
+                <select id="listeningLevel">
+                    <option value="A1">A1 - Beginner</option>
+                    <option value="A2">A2 - Elementary</option>
+                    <option value="B1">B1 - Intermediate</option>
+                    <option value="B2">B2 - Upper-Intermediate</option>
+                    <option value="C1">C1 - Advanced</option>
+                    <option value="ALL">All Levels</option>
+                </select>
+
+            </div>
+
+            <div class="listening-player">
+
+                <div class="listening-icon">🎧</div>
+
+                <h3>Listen to the Sentence</h3>
+
+                <p id="listeningSentence">
+                    Listen carefully to the sentence.
+                </p>
+
+                <button id="listeningPlay" type="button">
+                    ▶ Play Audio
+                </button>
+
+            </div>
+
+            <div class="listening-translations">
+
+                <p id="listeningAssamese"></p>
+
+                <p id="listeningHindi"></p>
+
+            </div>
+
+            <div class="listening-quiz">
+
+                <h3>Comprehension Question</h3>
+
+                <p id="listeningQuestion"></p>
+
+                <div id="listeningOptions"></div>
+
+                <button id="listeningCheck" type="button">
+                    Check Answer
+                </button>
+
+                <p id="listeningFeedback" class="listening-feedback"></p>
+
+            </div>
+
+            <div class="listening-navigation">
+
+                <button id="listeningNext" type="button">
+                    Next Exercise →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================== PRONUNCIATION PRACTICE ===================== -->
+
+        <section id="pronunciation" class="pronunciation-section">
+
+            <div class="section-heading">
+                <h2>English Pronunciation Practice</h2>
+                <p>
+                    Listen, speak, and improve your English speaking confidence.
+                </p>
+            </div>
+
+            <div class="pronunciation-dashboard">
+
+                <div class="pronunciation-stat">
+                    <h3 id="pronunciationCurrent">1</h3>
+                    <p>Current Exercise</p>
+                </div>
+
+                <div class="pronunciation-stat">
+                    <h3 id="pronunciationTotal">10</h3>
+                    <p>Total Exercises</p>
+                </div>
+
+            </div>
+
+            <div class="pronunciation-controls">
+
+                <label for="pronunciationLevel">Choose Learning Level</label>
+
+                <select id="pronunciationLevel">
+                    <option value="A1">A1 - Beginner</option>
+                    <option value="A2">A2 - Elementary</option>
+                    <option value="B1">B1 - Intermediate</option>
+                    <option value="B2">B2 - Upper-Intermediate</option>
+                    <option value="C1">C1 - Advanced</option>
+                    <option value="ALL">All Levels</option>
+                </select>
+
+            </div>
+
+            <div class="pronunciation-card">
+
+                <div class="pronunciation-icon">🎙️</div>
+
+                <h3>Practice This Sentence</h3>
+
+                <p id="pronunciationSentence">
+                    Good morning. How are you?
+                </p>
+
+                <div class="pronunciation-translations">
+
+                    <p id="pronunciationAssamese"></p>
+
+                    <p id="pronunciationHindi"></p>
+
+                </div>
+
+                <div class="pronunciation-actions">
+
+                    <button id="pronunciationListen" type="button">
+                        ▶ Listen to Example
+                    </button>
+
+                    <button id="pronunciationSpeak" type="button">
+                        🎤 Start Speaking
+                    </button>
+
+                </div>
+
+                <div class="pronunciation-results">
+
+                    <h4>Your Speech</h4>
+
+                    <p id="pronunciationTranscript">
+                        Your spoken sentence will appear here.
+                    </p>
+
+                    <p id="pronunciationFeedback">
+                        Listen first, then try speaking the sentence.
                     </p>
 
                 </div>
 
             </div>
 
+            <div class="pronunciation-navigation">
 
-            <div class="progress-card">
+                <button id="pronunciationNext" type="button">
+                    Next Exercise →
+                </button>
 
-                <div class="progress-info">
+            </div>
 
-                    <div>
-
-                        <h3>Overall Learning Progress</h3>
-
-                        <p>
-                            Complete lessons to improve your progress.
-                        </p>
-
-                    </div>
+        </section>
 
 
-                    <strong id="overallProgress">
-                        0%
-                    </strong>
+        <!-- ===================== GRAMMAR LEARNING CENTRE ===================== -->
+
+        <section id="grammar" class="grammar-section">
+
+            <div class="section-heading">
+                <h2>English Grammar Learning Centre</h2>
+                <p>
+                    Understand English grammar with simple explanations
+                    and interactive exercises.
+                </p>
+            </div>
+
+            <div class="grammar-dashboard">
+
+                <div class="grammar-stat">
+                    <h3 id="grammarCurrent">1</h3>
+                    <p>Current Lesson</p>
+                </div>
+
+                <div class="grammar-stat">
+                    <h3 id="grammarTotal">10</h3>
+                    <p>Total Lessons</p>
+                </div>
+
+            </div>
+
+            <div class="grammar-controls">
+
+                <label for="grammarLevel">Choose Learning Level</label>
+
+                <select id="grammarLevel">
+                    <option value="A1">A1 - Beginner</option>
+                    <option value="A2">A2 - Elementary</option>
+                    <option value="B1">B1 - Intermediate</option>
+                    <option value="B2">B2 - Upper-Intermediate</option>
+                    <option value="C1">C1 - Advanced</option>
+                    <option value="ALL">All Levels</option>
+                </select>
+
+            </div>
+
+            <div class="grammar-lesson-card">
+
+                <div class="grammar-lesson-heading">
+
+                    <span class="grammar-icon">📚</span>
+
+                    <h3 id="grammarTopic">Present Simple Tense</h3>
 
                 </div>
 
+                <div class="grammar-explanation">
 
-                <div class="progress-track">
+                    <h4>Grammar Explanation</h4>
 
-                    <div class="progress-fill"
-                        id="progressFill">
-                    </div>
+                    <p id="grammarExplanation"></p>
 
+                </div>
+
+                <div class="grammar-translations">
+
+                    <p id="grammarAssamese"></p>
+
+                    <p id="grammarHindi"></p>
+
+                </div>
+
+                <div class="grammar-example">
+
+                    <h4>Example</h4>
+
+                    <p id="grammarExample"></p>
+
+                </div>
+
+                <div class="grammar-quiz">
+
+                    <h3>Test Your Understanding</h3>
+
+                    <p id="grammarQuestion"></p>
+
+                    <div id="grammarOptions"></div>
+
+                    <button id="grammarCheck" type="button">
+                        Check Answer
+                    </button>
+
+                    <p id="grammarFeedback" class="grammar-feedback"></p>
+
+                </div>
+
+            </div>
+
+            <div class="grammar-navigation">
+
+                <button id="grammarNext" type="button">
+                    Next Lesson →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================== DAILY LEARNING ===================== -->
+
+        <section class="daily-section" id="practice">
+
+            <div class="section-heading">
+                <h2>Daily Learning</h2>
+                <p>
+                    Make English learning a regular part of your daily routine.
+                </p>
+            </div>
+
+            <div class="daily-learning-content">
+
+                <div class="daily-learning-card">
+                    <div class="course-icon">📖</div>
+                    <h3>Learn New Words</h3>
+                    <p>
+                        Discover new vocabulary and use the words
+                        in everyday sentences.
+                    </p>
+                    <a href="#vocabulary">Start Learning →</a>
+                </div>
+
+                <div class="daily-learning-card">
+                    <div class="course-icon">🎧</div>
+                    <h3>Listen and Practise</h3>
+                    <p>
+                        Improve your listening and understanding
+                        through regular practice.
+                    </p>
+                    <a href="#listening">Start Listening →</a>
+                </div>
+
+                <div class="daily-learning-card">
+                    <div class="course-icon">✍️</div>
+                    <h3>Build Your Skills</h3>
+                    <p>
+                        Strengthen your grammar and speaking skills
+                        through interactive exercises.
+                    </p>
+                    <a href="#grammar">Start Practising →</a>
                 </div>
 
             </div>
@@ -1003,13 +865,41 @@
         </section>
 
 
+        <!-- ===================== LEARNING PROGRESS ===================== -->
+
+        <section id="learning-progress" class="learning-progress-section">
+
+            <div class="section-heading">
+                <h2>Your Overall Learning Progress</h2>
+                <p>Keep learning and track your improvement.</p>
+            </div>
+
+            <div class="progress-container">
+
+                <div class="progress-information">
+
+                    <span>Overall Progress</span>
+
+                    <strong id="overallProgress">0%</strong>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div id="progressFill" class="progress-fill"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
 
-    <!-- ================= FOOTER ================= -->
+    <!-- ===================== FOOTER ===================== -->
 
     <footer class="main-footer">
-
 
         <div class="footer-brand">
 
@@ -1017,38 +907,41 @@
 
             <p>Create • Inspire • Grow</p>
 
+            <p>
+                Learn English. Build Confidence. Grow Every Day.
+            </p>
+
         </div>
 
+        <div class="footer-links">
+
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#vocabulary">Vocabulary</a>
+            <a href="#grammar">Grammar</a>
+            <a href="#practice">Daily Learning</a>
+
+        </div>
 
         <p class="copyright-notice">
             © 2026 BIDYUTSCREATIONS. All Rights Reserved.
         </p>
 
-
         <p class="copyright-credit">
             Created by Bidyut Kalita
         </p>
 
-
-        <p class="copyright-warning">
-            Unauthorised copying, reproduction, redistribution,
-            modification or commercial reuse of this software
-            is prohibited without prior written permission.
-        </p>
-
-
     </footer>
 
 
-    <!-- ================= JAVASCRIPT ================= -->
+    <!-- ===================== JAVASCRIPT FILES ===================== -->
 
     <script src="vocabulary.js"></script>
     <script src="app.js"></script>
     <script src="flashcards.js"></script>
-    <a href="#listening">Listening</a>
-    <a href="#pronunciation">Pronunciation</a>
-
+    <script src="listening.js"></script>
+    <script src="pronunciation.js"></script>
+    <script src="grammar.js"></script>
 
 </body>
-
 </html>
