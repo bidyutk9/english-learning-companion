@@ -444,6 +444,150 @@ const vocabularyDatabase = [
         exampleHindi: "समय पैसे से भी अधिक मूल्यवान है।"
     },
 
+    /* ========================================================
+       B2 - UPPER-INTERMEDIATE
+    ======================================================== */
+
+    {
+        id: 31,
+        level: "B2",
+        category: "Communication",
+        word: "Accurate",
+        pronunciation: "AK-yuh-rut",
+        assamese: "শুদ্ধ / সঠিক",
+        hindi: "सटीक",
+        meaning: "Correct and free from mistakes.",
+        example: "Please provide accurate information.",
+        exampleAssamese: "অনুগ্ৰহ কৰি শুদ্ধ তথ্য প্ৰদান কৰা।",
+        exampleHindi: "कृपया सटीक जानकारी प्रदान करें।"
+    },
+
+    {
+        id: 32,
+        level: "B2",
+        category: "Education",
+        word: "Analyze",
+        pronunciation: "AN-uh-lyze",
+        assamese: "বিশ্লেষণ কৰা",
+        hindi: "विश्लेषण करना",
+        meaning: "To examine something carefully in detail.",
+        example: "We need to analyze the results.",
+        exampleAssamese: "আমি ফলাফলসমূহ বিশ্লেষণ কৰিব লাগিব।",
+        exampleHindi: "हमें परिणामों का विश्लेषण करना होगा।"
+    },
+
+    {
+        id: 33,
+        level: "B2",
+        category: "Work",
+        word: "Collaborate",
+        pronunciation: "kuh-LAB-uh-rayt",
+        assamese: "একেলগে কাম কৰা",
+        hindi: "मिलकर काम करना",
+        meaning: "To work together with other people.",
+        example: "Our teams collaborate on different projects.",
+        exampleAssamese: "আমাৰ দলসমূহে বিভিন্ন প্ৰকল্পত একেলগে কাম কৰে।",
+        exampleHindi: "हमारी टीमें अलग-अलग परियोजनाओं पर मिलकर काम करती हैं।"
+    },
+
+    {
+        id: 34,
+        level: "B2",
+        category: "Personality",
+        word: "Determined",
+        pronunciation: "di-TUR-mind",
+        assamese: "দৃঢ়প্ৰতিজ্ঞ",
+        hindi: "दृढ़ निश्चयी",
+        meaning: "Having a strong intention to achieve something.",
+        example: "She is determined to succeed.",
+        exampleAssamese: "তাই সফল হ'বলৈ দৃঢ়প্ৰতিজ্ঞ।",
+        exampleHindi: "वह सफल होने के लिए दृढ़ निश्चयी है।"
+    },
+
+    {
+        id: 35,
+        level: "B2",
+        category: "Communication",
+        word: "Emphasize",
+        pronunciation: "EM-fuh-size",
+        assamese: "গুৰুত্ব আৰোপ কৰা",
+        hindi: "ज़ोर देना",
+        meaning: "To give special importance to something.",
+        example: "The teacher emphasized the importance of practice.",
+        exampleAssamese: "শিক্ষকজনে অনুশীলনৰ গুৰুত্বৰ ওপৰত জোৰ দিছিল।",
+        exampleHindi: "शिक्षक ने अभ्यास के महत्व पर ज़ोर दिया।"
+    },
+
+    {
+        id: 36,
+        level: "B2",
+        category: "Education",
+        word: "Evaluate",
+        pronunciation: "ih-VAL-yoo-ayt",
+        assamese: "মূল্যায়ন কৰা",
+        hindi: "मूल्यांकन करना",
+        meaning: "To judge the quality or importance of something.",
+        example: "We should evaluate every possible option.",
+        exampleAssamese: "আমি প্ৰতিটো সম্ভাৱ্য বিকল্পৰ মূল্যায়ন কৰা উচিত।",
+        exampleHindi: "हमें हर संभावित विकल्प का मूल्यांकन करना चाहिए।"
+    },
+
+    {
+        id: 37,
+        level: "B2",
+        category: "Personal Development",
+        word: "Inevitable",
+        pronunciation: "in-EV-i-tuh-bul",
+        assamese: "অনিবাৰ্য",
+        hindi: "अपरिहार्य",
+        meaning: "Certain to happen and impossible to avoid.",
+        example: "Change is an inevitable part of life.",
+        exampleAssamese: "পৰিৱৰ্তন জীৱনৰ এক অনিবাৰ্য অংশ।",
+        exampleHindi: "बदलाव जीवन का एक अपरिहार्य हिस्सा है।"
+    },
+
+    {
+        id: 38,
+        level: "B2",
+        category: "Communication",
+        word: "Persuade",
+        pronunciation: "per-SWAYD",
+        assamese: "বুজাই মান্তি কৰোৱা",
+        hindi: "राज़ी करना",
+        meaning: "To convince someone to do or believe something.",
+        example: "He tried to persuade me to join the team.",
+        exampleAssamese: "তেওঁ মোক দলটোত যোগদান কৰিবলৈ বুজাই মান্তি কৰাবলৈ চেষ্টা কৰিছিল।",
+        exampleHindi: "उसने मुझे टीम में शामिल होने के लिए राज़ी करने की कोशिश की।"
+    },
+
+    {
+        id: 39,
+        level: "B2",
+        category: "Work",
+        word: "Significant",
+        pronunciation: "sig-NIF-i-kunt",
+        assamese: "উল্লেখযোগ্য",
+        hindi: "महत्वपूर्ण",
+        meaning: "Important or large enough to be noticed.",
+        example: "The project has made significant progress.",
+        exampleAssamese: "প্ৰকল্পটোৱে উল্লেখযোগ্য অগ্ৰগতি লাভ কৰিছে।",
+        exampleHindi: "परियोजना में महत्वपूर्ण प्रगति हुई है।"
+    },
+
+    {
+        id: 40,
+        level: "B2",
+        category: "Personal Development",
+        word: "Versatile",
+        pronunciation: "VUR-suh-tile",
+        assamese: "বহুমুখী",
+        hindi: "बहुमुखी",
+        meaning: "Able to adapt to different tasks or situations.",
+        example: "She is a versatile professional.",
+        exampleAssamese: "তাই এগৰাকী বহুমুখী প্ৰতিভাসম্পন্ন পেছাদাৰী ব্যক্তি।",
+        exampleHindi: "वह एक बहुमुखी पेशेवर हैं।"
+    },
+
 ];
 
 
