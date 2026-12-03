@@ -224,11 +224,22 @@ if (sampleText) {
     }
 
     function clearCurrentDraft() {
-        textarea.value = "";
+    const exercise = getCurrentExercise();
 
-        updateWordCount();
+    if (!exercise) return;
 
-        feedbackElement.textContent = "Your writing area has been cleared.";
+    const drafts = loadDrafts();
+
+    delete drafts[exercise.title];
+
+    saveDrafts(drafts);
+
+    textarea.value = "";
+
+    updateWordCount();
+
+    feedbackElement.textContent = "Your writing area and saved draft have been cleared.";
+}
     }
 
     function showSampleAnswer() {
