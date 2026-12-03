@@ -142,7 +142,12 @@
         );
 
         speech.lang = "en-US";
-        speech.rate = 0.85;
+
+const settings = window.EnglishLearningSettings
+    ? window.EnglishLearningSettings.getSettings()
+    : { speechRate: 0.85 };
+
+speech.rate = settings.speechRate;
 
         window.speechSynthesis.speak(speech);
     }
