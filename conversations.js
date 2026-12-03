@@ -480,8 +480,14 @@
 
                 const speech = new SpeechSynthesisUtterance(line.english);
                 speech.lang = "en-US";
-                speech.rate = 0.85;
-                window.speechSynthesis.speak(speech);
+
+const settings = window.EnglishLearningSettings
+    ? window.EnglishLearningSettings.getSettings()
+    : { speechRate: 0.85 };
+
+speech.rate = settings.speechRate;
+
+window.speechSynthesis.speak(speech);
             });
 
             card.append(speaker, english, assamese, hindi, speakButton);
