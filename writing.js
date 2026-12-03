@@ -183,7 +183,11 @@
         textarea.value = drafts[exercise.title] || "";
 
         sampleElement.hidden = true;
-        sampleElement.textContent = exercise.sample;
+        const sampleText = sampleElement.querySelector("p");
+
+if (sampleText) {
+    sampleText.textContent = exercise.sample;
+}
 
         feedbackElement.textContent = "";
 
