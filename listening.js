@@ -3,10 +3,13 @@
    ENGLISH LEARNING COMPANION
    LISTENING PRACTICE MODULE
    BIDYUTSCREATIONS
+   Create • Inspire • Grow
 ============================================================ */
 
 (() => {
     "use strict";
+
+    /* ===================== 1. LISTENING EXERCISES ===================== */
 
     const listeningExercises = [
         {
@@ -141,6 +144,9 @@
         }
     ];
 
+
+    /* ===================== 2. HTML ELEMENTS ===================== */
+
     const levelSelect = document.getElementById("listeningLevel");
     const sentenceElement = document.getElementById("listeningSentence");
     const assameseElement = document.getElementById("listeningAssamese");
@@ -155,31 +161,88 @@
     const nextButton = document.getElementById("listeningNext");
 
     const elements = [
-        levelSelect, sentenceElement, assameseElement,
-        hindiElement, questionElement, optionsElement,
-        feedbackElement, currentElement, totalElement,
-        playButton, checkButton, nextButton
+        levelSelect,
+        sentenceElement,
+        assameseElement,
+        hindiElement,
+        questionElement,
+        optionsElement,
+        feedbackElement,
+        currentElement,
+        totalElement,
+        playButton,
+        checkButton,
+        nextButton
     ];
 
     if (elements.some(element => !element)) {
-        console.warn("Listening Practice: Required HTML elements are missing.");
+        console.warn(
+            "Listening Practice: Required HTML elements are missing."
+        );
         return;
     }
+
+
+    /* ===================== 3. MODULE STATE ===================== */
 
     let exercises = [];
     let currentIndex = 0;
     let answered = false;
+    let speechRate = 0.85;
+
+
+    /* ===================== 4. SPEECH RATE SETTINGS ===================== */
+
+    function getSpeechRate() {
+        if (
+            window.EnglishLearningSettings &&
+            typeof window.EnglishLearningSettings.getSettings === "function"
+        ) {
+            const settings =
+                window.EnglishLearningSettings.getSettings();
+
+            const rate = Number(settings.speechRate);
+
+            if (Number.isFinite(rate)) {
+                return Math.min(1.5, Math.max(0.5, rate));
+            }
+        }
+
+        return speechRate;
+    }
+
+    document.addEventListener(
+        "learningSpeechRateChanged",
+        function (event) {
+            const rate = Number(event.detail?.speechRate);
+
+            if (Number.isFinite(rate)) {
+                speechRate = Math.min(
+                    1.5,
+                    Math.max(0.5, rate)
+                );
+            }
+        }
+    );
+
+
+    /* ===================== 5. LOAD EXERCISES ===================== */
 
     function loadExercises() {
         const selectedLevel = levelSelect.value;
 
         exercises = selectedLevel === "ALL"
             ? listeningExercises
-            : listeningExercises.filter(item => item.level === selectedLevel);
+            : listeningExercises.filter(
+                item => item.level === selectedLevel
+            );
 
         currentIndex = 0;
         displayExercise();
     }
+
+
+    /* ===================== 6. DISPLAY EXERCISE ===================== */
 
     function displayExercise() {
         const exercise = exercises[currentIndex];
@@ -191,19 +254,25 @@
             questionElement.textContent = "";
             optionsElement.innerHTML = "";
             feedbackElement.textContent = "";
+
             currentElement.textContent = "0";
             totalElement.textContent = "0";
+
             playButton.disabled = true;
             checkButton.disabled = true;
             nextButton.disabled = true;
+
             return;
         }
 
         answered = false;
 
-        sentenceElement.textContent = "Listen carefully to the sentence.";
+        sentenceElement.textContent =
+            "Listen carefully to the sentence.";
+
         assameseElement.textContent = "";
         hindiElement.textContent = "";
+
         questionElement.textContent = exercise.question;
 
         currentElement.textContent = String(currentIndex + 1);
@@ -228,10 +297,16 @@
         });
 
         feedbackElement.textContent = "";
+
         playButton.disabled = false;
         checkButton.disabled = false;
-        nextButton.disabled = currentIndex === exercises.length - 1;
+
+        nextButton.disabled =
+            currentIndex === exercises.length - 1;
     }
+
+
+    /* ===================== 7. PLAY SENTENCE ===================== */
 
     function playSentence() {
         if (!("speechSynthesis" in window)) {
@@ -241,17 +316,27 @@
         }
 
         const exercise = exercises[currentIndex];
+
         if (!exercise) return;
 
         window.speechSynthesis.cancel();
 
-        const speech = new SpeechSynthesisUtterance(exercise.sentence);
+        const speech = new SpeechSynthesisUtterance(
+            exercise.sentence
+        );
+
         speech.lang = "en-US";
-        speech.rate = 0.85;
+
+        // Uses the speech rate selected in Settings.
+        speech.rate = getSpeechRate();
+
         speech.pitch = 1;
 
         window.speechSynthesis.speak(speech);
     }
+
+
+    /* ===================== 8. CHECK ANSWER ===================== */
 
     function checkAnswer() {
         if (answered) return;
@@ -261,12 +346,17 @@
         );
 
         if (!selected) {
-            feedbackElement.textContent = "Please select an answer first.";
+            feedbackElement.textContent =
+                "Please select an answer first.";
             return;
         }
 
         const exercise = exercises[currentIndex];
-        const correct = Number(selected.value) === exercise.answer;
+
+        if (!exercise) return;
+
+        const correct =
+            Number(selected.value) === exercise.answer;
 
         answered = true;
 
@@ -276,8 +366,12 @@
               exercise.options[exercise.answer];
 
         sentenceElement.textContent = exercise.sentence;
-        assameseElement.textContent = "অসমীয়া: " + exercise.assamese;
-        hindiElement.textContent = "हिन्दी: " + exercise.hindi;
+
+        assameseElement.textContent =
+            "অসমীয়া: " + exercise.assamese;
+
+        hindiElement.textContent =
+            "हिन्दी: " + exercise.hindi;
 
         optionsElement.querySelectorAll("input").forEach(input => {
             input.disabled = true;
@@ -286,6 +380,9 @@
         checkButton.disabled = true;
     }
 
+
+    /* ===================== 9. NEXT EXERCISE ===================== */
+
     function nextExercise() {
         if (currentIndex < exercises.length - 1) {
             currentIndex++;
@@ -293,10 +390,19 @@
         }
     }
 
+
+    /* ===================== 10. EVENT LISTENERS ===================== */
+
     levelSelect.addEventListener("change", loadExercises);
+
     playButton.addEventListener("click", playSentence);
+
     checkButton.addEventListener("click", checkAnswer);
+
     nextButton.addEventListener("click", nextExercise);
+
+
+    /* ===================== 11. INITIALIZE MODULE ===================== */
 
     loadExercises();
 
